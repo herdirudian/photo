@@ -19,7 +19,7 @@ echo -e "${BLUE}==========================================================${NC}"
 # 1. Dapatkan IP Server
 IP_ADDR=$(hostname -I | awk '{print $1}')
 if [ -z "$IP_ADDR" ]; then
-    IP_ADDR="192.168.100.90"
+    IP_ADDR="192.168.11.100"
 fi
 
 echo -e "\n${YELLOW}[1/4] Mendeteksi IP Server: ${CYAN}${IP_ADDR}${NC}"

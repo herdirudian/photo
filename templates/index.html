@@ -14,6 +14,9 @@
   <meta name="apple-mobile-web-app-title" content="Foto The Lodge">
   <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,6 +24,10 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
           colors: {
             lodge: {
               50: '#F4F7F5',
@@ -41,6 +48,46 @@
     }
   </script>
   <style>
+    @font-face {
+      font-family: 'Basis Grotesque Arabic Pro';
+      src: url('/static/fonts/BasisGrotesqueArabicPro-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Basis Grotesque Arabic Pro';
+      src: url('/static/fonts/BasisGrotesqueArabicPro-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Basis Grotesque Arabic Pro';
+      src: url('/static/fonts/BasisGrotesqueArabicPro-Medium.ttf') format('truetype');
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Basis Grotesque Arabic Pro';
+      src: url('/static/fonts/BasisGrotesqueArabicPro-Bold.ttf') format('truetype');
+      font-weight: 700 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Basis Grotesque Arabic Pro';
+      src: url('/static/fonts/BasisGrotesqueArabicPro-Black.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html, body, button, input, select, textarea, kbd, code {
+      font-family: 'Basis Grotesque Arabic Pro', system-ui, -apple-system, sans-serif;
+    }
+
     /* Custom scrollbar and focus rings */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -1341,7 +1388,7 @@
                   type="text" 
                   readonly 
                   id="server-url-input" 
-                  value="http://192.168.100.90:8000" 
+                  value="http://192.168.11.100:8000" 
                   class="flex-1 bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-mono select-all font-bold text-lodge-900"
                 />
                 <button 
@@ -1634,7 +1681,7 @@
     let toastTimeout = null;
     let currentSambaPath = (window.location && window.location.hostname)
       ? `\\\\${window.location.hostname}\\park-photos\\results\\Customer_XXXX`
-      : '\\\\10.12.2.150\\park-photos\\results\\Customer_XXXX';
+      : '\\\\192.168.11.100\\park-photos\\results\\Customer_XXXX';
     let isSambaPathVisible = false;
 
     // ==========================================
@@ -2590,11 +2637,11 @@
       document.getElementById('res-match-count').textContent = `${data.match_count} foto cocok ditemukan`;
       document.getElementById('res-query-time').textContent = `${data.query_time_ms} ms`;
       let sambaPath = data.samba_path || '';
-      const clientHost = (window.location && window.location.hostname) ? window.location.hostname : '10.12.2.150';
+      const clientHost = (window.location && window.location.hostname) ? window.location.hostname : '192.168.11.100';
       if (!sambaPath.startsWith('\\\\')) {
         sambaPath = `\\\\${clientHost}\\park-photos\\results\\${data.customer_id}`;
       } else if (clientHost && clientHost !== 'localhost' && clientHost !== '127.0.0.1') {
-        sambaPath = sambaPath.replace(/^\\\\(192\.168\.100\.\d+|samba-server)/, `\\\\${clientHost}`);
+        sambaPath = sambaPath.replace(/^\\\\(192\.168\.100\.\d+|10\.12\.2\.150|samba-server)/, `\\\\${clientHost}`);
       }
       currentSambaPath = sambaPath;
       isSambaPathVisible = false;
