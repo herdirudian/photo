@@ -3,50 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Lodge Maribaya - Sistem Pengambilan Photo Wahana</title>
+  <title>The Lodge Photobooth</title>
 
-  <!-- Progressive Web App (PWA) Meta & Links -->
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#1E2B25">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#0F4D39">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Foto The Lodge">
+  <meta name="apple-mobile-web-app-title" content="Lodge Photo">
   <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
-  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/static/fonts/BasisGrotesqueArabicPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            lodge: {
-              50: '#F4F7F5',
-              100: '#E8EFEB',
-              200: '#D2DFD8',
-              300: '#AFC5BB',
-              400: '#7E9F91',
-              500: '#5B7E70',
-              600: '#49655A', // The Lodge Maribaya Official Pine Green
-              700: '#3D554C',
-              800: '#2D3F37',
-              900: '#1E2B25',
-              950: '#141D19',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
     @font-face {
       font-family: 'Basis Grotesque Arabic Pro';
@@ -65,14 +32,14 @@
     @font-face {
       font-family: 'Basis Grotesque Arabic Pro';
       src: url('/static/fonts/BasisGrotesqueArabicPro-Medium.ttf') format('truetype');
-      font-weight: 500 600;
+      font-weight: 500;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Basis Grotesque Arabic Pro';
       src: url('/static/fonts/BasisGrotesqueArabicPro-Bold.ttf') format('truetype');
-      font-weight: 700 800;
+      font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
@@ -83,181 +50,944 @@
       font-style: normal;
       font-display: swap;
     }
+  </style>
 
-    html, body, button, input, select, textarea, kbd, code {
-      font-family: 'Basis Grotesque Arabic Pro', system-ui, -apple-system, sans-serif;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Basis Grotesque Arabic Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Georgia', 'serif'],
+            mono: ['"Basis Grotesque Arabic Pro"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            lodge: {
+              50: '#F7F5ED',
+              100: '#EEEFE5',
+              200: '#CFDF91',
+              300: '#AAB7A4',
+              400: '#4BA589',
+              500: '#24644D',
+              600: '#1A5A44',
+              700: '#0F4D39',
+              800: '#0C3E2E',
+              900: '#082E22',
+              950: '#051E16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --green: #0F4D39;
+      --cream: #EBE9DD;
+      --paper: #F7F5ED;
+      --visitor-bg: #EEEFE5;
+      --moss: #CFDF91;
+      --mint: #4BA589;
+      --line: #AAB7A4;
+      --muted: #50685B;
+      --teal: #2D494A;
+      --error: #A13A29;
     }
 
-    /* Custom scrollbar and focus rings */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #49655A; }
-    
-    .focus-ring:focus-visible {
-      outline: 2px solid #49655A;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--green);
+      font-family: 'Basis Grotesque Arabic Pro', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select { font: inherit; color: inherit; }
+    button, a { cursor: pointer; }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid #B47B37;
       outline-offset: 2px;
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wrap {
+      max-width: 1450px;
+      margin: 0 auto;
+      padding: 0 38px;
+      width: 100%;
+    }
+
+    /* Header */
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+    .logo-mark {
+      width: 72px;
+      height: 62px;
+      background: var(--green);
+      -webkit-mask: url('/static/img/lodge-logo-mask.png') center / contain no-repeat;
+      mask: url('/static/img/lodge-logo-mask.png') center / contain no-repeat;
+      flex: none;
+    }
+    .nav .logo-mark {
+      -webkit-mask-position: left center;
+      mask-position: left center;
+    }
+    .brand {
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      line-height: 1.2;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      margin-top: 5px;
+      color: var(--muted);
+    }
+    .spacer { flex: 1; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      padding: 9px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .status-bar .stat-sep {
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--mint);
+      display: inline-block;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 0;
+      transition: background-color 0.15s ease;
+    }
+    .btn-nav:hover { background: #E0E8D0; }
+    .btn-nav.accent { background: var(--moss); }
+    .btn-nav.primary { background: var(--green); color: var(--paper); }
+    .btn-nav.primary:hover { background: #24644D; }
+
+    /* Intro */
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 19px 0 17px;
+      gap: 15px;
+    }
+    .intro h1 {
+      font-size: 36px;
+      letter-spacing: -1.5px;
+      margin: 0 0 5px;
+      line-height: 1.04;
+      font-weight: 800;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .edition {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.1;
+      background: var(--moss);
+      color: var(--green);
+      padding: 6px 12px;
+      transform: rotate(-3deg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main 2-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(400px, 0.83fr) minmax(0, 1.17fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      border: 2px solid var(--green);
+      background: var(--paper);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--green);
+    }
+    .panel-head h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      margin: 0;
+      font-weight: 800;
+    }
+    .panel-index {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* Left Search Form */
+    .form-body {
+      padding: 17px 18px;
+      display: grid;
+      gap: 15px;
+    }
+    .field-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .required {
+      color: var(--error);
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 5px;
+    }
+    .link {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      min-height: 24px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .link:hover { color: #24644D; }
+
+    .visitor-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .visitor-box.visitor-error {
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+      background: #F7ECE8;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+    .input-wrap .input-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--green);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--green);
+      background: var(--paper);
+      color: var(--green);
+      padding: 8px 11px;
+      border-radius: 0;
+      font-size: 13px;
+    }
+    .input-wrap .field-input { padding-left: 36px; padding-right: 34px; }
+    .field-input::placeholder { color: var(--muted); opacity: 0.9; }
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Flush Upload / Camera Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+    }
+    .tab-btn {
+      flex: 1;
+      min-height: 40px;
+      border: 1px solid var(--green);
+      background: var(--paper);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn + .tab-btn { border-left: 0; }
+    .tab-btn:hover { background: #E0E8D0; }
+    .tab-btn.active {
+      background: var(--green);
+      color: var(--paper);
+    }
+    .tab-btn.active:hover { background: #24644D; }
+
+    /* Dropzone */
+    .drop-zone {
+      width: 100%;
+      min-height: 132px;
+      margin-top: 8px;
+      border: 1px dashed var(--green);
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      position: relative;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+    .drop-zone:hover, .drop-zone.drag-active { background: #E2EBC2; }
+    .upload-sticker {
+      background: var(--moss);
+      border: 1px solid var(--green);
+      padding: 8px;
+      transform: rotate(-7deg);
+      margin-bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Camera Mode Toggle inside Live Camera (Minimal Inline) */
+    .cam-mode-btn {
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .cam-mode-btn:hover { color: var(--green); background: #E6E9DC; }
+    .cam-mode-btn.active {
+      background: var(--green);
+      color: var(--paper);
+      border-color: var(--green);
+    }
+    .cam-mode-btn.active:hover { background: #24644D; }
+    .cam-util-btn {
+      padding: 4px 8px;
+      min-height: 30px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .cam-util-btn:hover { color: var(--green); background: #EEEFE5; }
+    .lb-btn {
+      padding: 6px 11px;
+      min-height: 34px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--green);
+      background: var(--paper);
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lb-btn:hover { background: #E0E8D0; }
+    .lb-btn.active {
+      background: var(--green);
+      color: var(--paper);
+      border-color: var(--green);
+    }
+    .lb-btn.active:hover { background: #24644D; }
+
+    /* Threshold Box */
+    .accuracy-box {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      background: var(--paper);
+    }
+    .accuracy-box .field-title { margin-bottom: 6px; }
+    .threshold-output {
+      background: var(--moss);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 4px 8px;
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--green);
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .range-labels b {
+      text-align: center;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Limit Row */
+    .limit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .limit-row select {
+      width: 165px;
+      min-height: 38px;
+    }
+
+    /* Primary Submit Button */
+    .primary {
+      background: var(--green);
+      color: var(--paper);
+      border: 1px solid var(--green);
+      font-weight: 700;
+      border-radius: 0;
+      transition: background-color 0.15s ease;
+    }
+    .primary:hover:not(:disabled) { background: #24644D; }
+    .primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .submit-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      min-height: 46px;
+      font-size: 14px;
+      padding: 10px 14px;
+    }
+    .form-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    /* Right Column */
+    .right-col {
+      display: grid;
+      gap: 15px;
+    }
+
+    /* Empty State Editorial Collage */
+    .empty-hero {
+      padding: 23px 26px 20px;
+    }
+    .empty-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-kicker::before {
+      content: '';
+      width: 23px;
+      height: 1px;
+      background: var(--green);
+    }
+    .empty-hero h2 {
+      font-size: clamp(36px, 4.1vw, 64px);
+      line-height: 0.99;
+      letter-spacing: -2.5px;
+      margin: 17px 0 14px;
+      font-weight: 800;
+    }
+    .empty-hero h2 em {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      display: inline-block;
+      background: var(--moss);
+      color: var(--green);
+      padding: 0 10px 6px;
+      transform: rotate(-3deg);
+    }
+    .empty-hero p {
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 445px;
+    }
+    .collage {
+      position: relative;
+      height: 180px;
+      margin: 0 12px 0 0;
+    }
+    .collage .main-photo {
+      width: 78%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 57%;
+      display: block;
+    }
+    .collage .small-photo {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      width: 36%;
+      height: 76%;
+      object-fit: cover;
+      border: 5px solid var(--paper);
+      transform: rotate(4deg);
+    }
+    .collage .motif {
+      position: absolute;
+      width: 42%;
+      height: 47px;
+      bottom: 0;
+      left: 0;
+      object-fit: contain;
+      object-position: left bottom;
+      pointer-events: none;
+    }
+    .stamp {
+      position: absolute;
+      right: 5%;
+      top: -12px;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid var(--green);
+      background: var(--moss);
+      color: var(--green);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      transform: rotate(10deg);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    .stamp b {
+      font-size: 21px;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+    .captionline {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+    .empty-note {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      margin-top: 17px;
+      padding-top: 13px;
+      font-size: 12px;
+    }
+
+    /* Results Gallery & Contact Sheet Tiles */
+    .results-top {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--green);
+    }
+    .group-tab {
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid var(--green);
+      background: var(--paper);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .group-tab + .group-tab { border-left: 0; }
+    .group-tab.active {
+      background: var(--green);
+      color: var(--paper);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 16px;
+    }
+    .tile {
+      border: 1px solid var(--green);
+      background: var(--paper);
+      position: relative;
+      min-width: 0;
+      transition: transform 0.15s ease;
+    }
+    .tile:hover {
+      box-shadow: 3px 3px 0 var(--green);
+    }
+    .tile-meta {
+      padding: 9px 10px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper);
+    }
+    .tile-icon-btn {
+      min-width: 30px;
+      min-height: 30px;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tile-icon-btn:hover {
+      background: var(--moss);
+      border-color: var(--green);
+    }
+
+    /* Subtle Organic Mountain Background Motifs */
+    .bg-motifs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      user-select: none;
+    }
+    .bg-motifs img {
+      position: absolute;
+      display: block;
+      height: auto;
+      pointer-events: none;
+    }
+    .bg-motif-tr {
+      top: 76px;
+      right: -28px;
+      width: 240px;
+      opacity: 0.13;
+      transform: rotate(-8deg);
+    }
+    .bg-motif-tl {
+      top: 84px;
+      left: -36px;
+      width: 210px;
+      opacity: 0.09;
+    }
+    .bg-motif-ml {
+      top: 46%;
+      left: -64px;
+      width: 260px;
+      opacity: 0.08;
+      transform: rotate(-6deg);
+    }
+    .bg-motif-bl {
+      bottom: -14px;
+      left: -20px;
+      width: 340px;
+      opacity: 0.11;
+    }
+    .bg-motif-br {
+      bottom: -10px;
+      right: -24px;
+      width: 380px;
+      opacity: 0.11;
+    }
+
+    @media (max-width: 760px) {
+      .bg-motif-tr { width: 150px; right: -24px; top: 118px; opacity: 0.10; }
+      .bg-motif-tl, .bg-motif-ml { display: none; }
+      .bg-motif-bl { width: 220px; opacity: 0.09; }
+      .bg-motif-br { width: 230px; opacity: 0.09; }
+    }
+
+    /* Loading Spinner */
+    .photo-spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--line);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .camera-mirror { transform: scaleX(-1); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .wrap { padding: 0 20px; }
+      .nav { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+      .status-bar { order: 3; }
+      .workspace { grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.1fr); gap: 14px; }
+      .empty-hero h2 { font-size: 46px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 0 14px; }
+      .workspace { grid-template-columns: 1fr; }
+      .nav .spacer { display: none; }
+      .nav-actions { margin-left: auto; }
+      .status-bar { width: 100%; justify-content: center; flex-wrap: wrap; gap: 8px; }
+      .brand { font-size: 11px; padding-left: 10px; }
+      .logo-mark { width: 52px; height: 44px; }
+      .btn-nav { font-size: 11px; padding: 8px 9px; min-height: 44px; }
+      .intro h1 { font-size: 28px; }
+      .intro p { font-size: 12px; }
+      .edition { font-size: 18px; }
+      .empty-hero { padding: 18px; }
+      .empty-hero h2 { font-size: 44px; }
+      .collage { height: 158px; }
+      .form-body { padding: 14px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .limit-row { flex-direction: column; align-items: stretch; }
+      .limit-row select { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="bg-[#F8FAF9] text-slate-900 min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen flex flex-col">
+
+  <!-- Decorative Organic Mountain Background Motifs (The Lodge Maribaya) -->
+  <div class="bg-motifs" aria-hidden="true">
+    <img src="/static/img/motifs/topographic-island.svg" alt="" class="bg-motif-tr" />
+    <img src="/static/img/motifs/sunrise.svg" alt="" class="bg-motif-tl" />
+    <img src="/static/img/motifs/contour-wave.svg" alt="" class="bg-motif-ml" />
+    <img src="/static/img/motifs/corner-mountains.svg" alt="" class="bg-motif-bl" />
+    <img src="/static/img/motifs/rolling-hills.svg" alt="" class="bg-motif-br" />
+  </div>
+
+  <!-- Reusable Line Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="ico-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+      <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0-4 4m4-4 4 4M4 16v3h16v-3"/></symbol>
+      <symbol id="ico-camera" viewBox="0 0 24 24"><path d="M4 8h4l2-2h4l2 2h4v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></symbol>
+      <symbol id="ico-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 4"/></symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7z"/></symbol>
+    </defs>
+  </svg>
 
   <!-- ======================================================== -->
-  <!-- LAYAR KUNCI KEAMANAN (KIOSK PIN GATE)                   -->
-  <!-- Wajib memasukkan PIN sebelum membuka halaman pencarian  -->
+  <!-- KIOSK ACCESS GATE LOCK SCREEN (PIN PROTECTION)           -->
   <!-- ======================================================== -->
-  <div 
-    id="kiosk-lock-screen" 
-    class="{% if not require_pin_to_access %}hidden{% endif %} fixed inset-0 z-50 bg-[#F4F7F5] flex flex-col items-center justify-center p-4 sm:p-6 select-none transition-opacity duration-300"
+  <div
+    id="kiosk-lock-screen"
+    class="{% if not require_pin_to_access %}hidden {% endif %}fixed inset-0 z-[100] bg-[#0F4D39] flex flex-col items-center justify-center p-4 transition-opacity duration-300"
   >
-    <!-- Background Nature Accent -->
-    <div class="absolute inset-0 bg-gradient-to-b from-[#E8EFEB]/40 via-transparent to-[#D2DFD8]/20 pointer-events-none"></div>
-
-    <div class="relative w-full max-w-sm bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-lg text-center space-y-5">
-      
-      <!-- Brand Logo Badge -->
-      <div class="flex justify-center">
-        <div class="h-14 px-4 py-2 bg-white rounded-xl border border-slate-200 flex items-center justify-center shadow-xs">
-          {% if logo_base64 %}
-            <img src="data:image/png;base64,{{ logo_base64 }}" alt="The Lodge Maribaya" class="h-9 w-auto object-contain" />
-          {% else %}
-            <img src="/img/logotlm.png" alt="The Lodge Maribaya" class="h-9 w-auto object-contain" onerror="this.onerror=null; this.src='/logo.png';" />
-          {% endif %}
+    <div class="w-full max-w-md bg-[#F7F5ED] border-2 border-[#CFDF91] p-7 sm:p-8 text-[#0F4D39] text-center space-y-5">
+      <div class="flex flex-col items-center space-y-3">
+        <div class="logo-mark" role="img" aria-label="The Lodge Maribaya"></div>
+        <div>
+          <p class="text-[10px] font-bold tracking-[1.5px] text-[#50685B] uppercase">THE LODGE PHOTOBOOTH</p>
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#0F4D39] mt-1">Layar Terkunci.</h1>
+          <p class="text-xs text-[#50685B] mt-1">Masukkan PIN akses loket untuk membuka workspace pencarian foto.</p>
         </div>
       </div>
 
-      <!-- Title & Instructions -->
-      <div class="space-y-1">
-        <h2 class="text-lg font-bold text-slate-900 tracking-tight leading-tight">
-          The Lodge Maribaya
-        </h2>
-        <p class="text-xs font-semibold text-lodge-700">
-          Galeri Foto Wahana
-        </p>
-        <p class="text-xs text-slate-600 pt-1 leading-relaxed">
-          Masukkan PIN untuk membuka akses pencarian foto tamu.
-        </p>
-      </div>
+      <form id="kiosk-gate-form" onsubmit="submitGatePin(event)" class="space-y-4">
+        <input
+          type="password"
+          id="gate-pin-input"
+          autocomplete="off"
+          inputmode="numeric"
+          placeholder="••••"
+          maxlength="12"
+          class="w-full text-center text-2xl tracking-[0.6em] font-mono font-bold py-3 px-4 bg-[#EEEFE5] border-2 border-[#0F4D39] text-[#0F4D39] placeholder-[#50685B]/50"
+          required
+        />
 
-      <!-- PIN Input Field & Form -->
-      <form id="form-gate-pin" onsubmit="submitGatePin(event)" class="space-y-4">
-        
-        <div class="relative flex items-center justify-center">
-          <input 
-            type="password" 
-            id="gate-pin-input" 
-            name="gate_pin"
-            maxlength="6" 
-            inputmode="numeric" 
-            pattern="[0-9]*"
-            autocomplete="off"
-            placeholder="••••" 
-            class="w-44 text-center text-3xl font-mono tracking-[0.4em] font-extrabold py-2 px-3 bg-slate-50 border-2 border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:border-lodge-600 focus:ring-2 focus:ring-lodge-600/20 outline-none transition"
-            required
-            autofocus
-            aria-label="PIN Akses Pencarian"
-          />
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" onclick="appendGatePin('1')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">1</button>
+          <button type="button" onclick="appendGatePin('2')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">2</button>
+          <button type="button" onclick="appendGatePin('3')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">3</button>
+          <button type="button" onclick="appendGatePin('4')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">4</button>
+          <button type="button" onclick="appendGatePin('5')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">5</button>
+          <button type="button" onclick="appendGatePin('6')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">6</button>
+          <button type="button" onclick="appendGatePin('7')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">7</button>
+          <button type="button" onclick="appendGatePin('8')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">8</button>
+          <button type="button" onclick="appendGatePin('9')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">9</button>
+          <button type="button" onclick="clearGatePin()" class="min-h-[46px] bg-[#F7ECE8] hover:bg-[#EFDCD5] text-[#A13A29] font-bold text-xs border border-[#A13A29]">Reset</button>
+          <button type="button" onclick="appendGatePin('0')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">0</button>
+          <button type="button" onclick="backspaceGatePin()" class="min-h-[46px] bg-[#EEEFE5] hover:bg-[#E0E8D0] text-[#0F4D39] font-bold text-sm border border-[#0F4D39]" aria-label="Hapus digit">⌫</button>
         </div>
 
-        <!-- Error Alert -->
-        <div id="gate-pin-error" class="hidden text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-medium flex items-center justify-center space-x-1.5" role="alert">
-          <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>PIN tidak sesuai. Silakan coba lagi.</span>
+        <div id="gate-pin-error" class="hidden bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] text-xs py-2.5 px-3 font-bold">
+          PIN salah. Silakan coba lagi.
         </div>
 
-        <!-- Touch Virtual Keypad (3x4 Grid) -->
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="appendGatePin('1')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">1</button>
-          <button type="button" onclick="appendGatePin('2')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">2</button>
-          <button type="button" onclick="appendGatePin('3')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">3</button>
-          
-          <button type="button" onclick="appendGatePin('4')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">4</button>
-          <button type="button" onclick="appendGatePin('5')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">5</button>
-          <button type="button" onclick="appendGatePin('6')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">6</button>
-          
-          <button type="button" onclick="appendGatePin('7')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">7</button>
-          <button type="button" onclick="appendGatePin('8')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">8</button>
-          <button type="button" onclick="appendGatePin('9')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">9</button>
-          
-          <button type="button" onclick="clearGatePin()" class="min-h-[44px] py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-200 text-slate-700 font-semibold text-sm transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none" title="Hapus Semua">C</button>
-          <button type="button" onclick="appendGatePin('0')" class="min-h-[44px] py-3 rounded-xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-lg transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none">0</button>
-          <button type="button" onclick="backspaceGatePin()" class="min-h-[44px] py-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-200 text-slate-700 font-semibold text-base transition focus-visible:ring-2 focus-visible:ring-lodge-600 focus:outline-none flex items-center justify-center" title="Hapus Satu Angka" aria-label="Hapus satu angka">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414-6.414A2 2 0 0110.828 5H20a2 2 0 012 2v10a2 2 0 01-2 2h-9.172a2 2 0 01-1.414-.586L3 12z" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Submit Button -->
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           id="btn-unlock-gate"
-          class="w-full min-h-[44px] py-3 bg-lodge-700 hover:bg-lodge-800 active:bg-lodge-900 text-white font-semibold rounded-xl text-sm transition flex items-center justify-center space-x-2 shadow-xs focus-ring"
+          class="primary w-full min-h-[46px] py-3 text-sm font-bold flex items-center justify-center gap-2"
         >
-          <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-          </svg>
-          <span>Buka Akses Pencarian</span>
+          <span>Buka Layar Counter</span>
+          <svg class="icon"><use href="#ico-arrow"/></svg>
         </button>
-
       </form>
 
+      <div class="pt-2 border-t border-[#AAB7A4] text-[10px] text-[#50685B] flex items-center justify-between">
+        <span>THE LODGE PHOTOBOOTH</span>
+        <span>LOCAL AI SERVER</span>
+      </div>
     </div>
   </div>
 
-  <!-- Top Navigation & System Status Bar -->
-  <header class="bg-lodge-900 border-b border-lodge-800/80 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      
-      <!-- Brand & Title -->
-      <a href="/" class="flex items-center gap-3 group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg py-1 px-1 -ml-1 transition">
-        <img 
-          src="{% if logo_base64 %}data:image/png;base64,{{ logo_base64 }}{% else %}/static/logo.png{% endif %}" 
-          alt="The Lodge Maribaya" 
-          class="h-8 sm:h-9 w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity shrink-0" 
-          onerror="this.onerror=null; this.src='/static/logo.png';" 
-        />
-        <div class="h-6 w-px bg-lodge-700/80 hidden sm:block"></div>
-        <div class="flex flex-col justify-center min-w-0">
-          <span class="text-sm font-semibold tracking-tight text-white leading-tight">
-            Galeri Foto Wahana
-          </span>
-          <span class="text-xs text-emerald-200/80 font-medium leading-tight mt-0.5 truncate">
-            The Lodge Maribaya
-          </span>
-        </div>
-      </a>
+  <!-- ======================================================== -->
+  <!-- TOP NAVIGATION BAR (THE LODGE PHOTO CLUB / COUNTER)      -->
+  <!-- ======================================================== -->
+  <header class="top">
+    <div class="wrap nav">
+      <div class="logo-mark" role="img" aria-label="The Lodge Maribaya"></div>
+      <div class="spacer"></div>
 
-      <!-- Real-time Metrics & Operator Controls -->
-      <div class="flex items-center gap-2 sm:gap-2.5 text-xs">
-        
-        <!-- Metrics Telemetry Cluster -->
-        <div 
-          id="header-operator-controls" 
-          class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-lodge-950/70 border border-lodge-700/60 text-slate-300 shadow-2xs"
-          title="Status pangkalan data foto dan pengenalan wajah"
-        >
-          <div class="flex items-center gap-1.5">
-            <span id="stat-status-dot" class="w-2 h-2 rounded-full {% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}bg-amber-400 ring-2 ring-amber-400/20 animate-pulse{% else %}bg-emerald-400 ring-2 ring-emerald-400/20{% endif %} shrink-0 transition-colors" aria-hidden="true"></span>
-            <span class="text-white font-medium tabular-nums" id="stat-photos">
-              {%- if stats.total_disk_photos and stats.total_disk_photos > stats.total_photos -%}
-                {{ stats.total_photos }} / {{ stats.total_disk_photos }} foto
-              {%- else -%}
-                {{ stats.total_photos }} foto
-              {%- endif -%}
-            </span>
-          </div>
+      <!-- Real-Time Indexing Status Bar -->
+      <div class="status-bar" aria-label="Status indeks galeri">
+        <span class="inline-flex items-center gap-1.5">
+          <i id="stat-status-dot" class="dot {% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}bg-[#B47B37] animate-pulse{% endif %}"></i>
+          <strong id="stat-photos" class="tabular-nums font-extrabold">
+            {%- if stats.total_disk_photos and stats.total_disk_photos > stats.total_photos -%}
+              {{ stats.total_photos }} / {{ stats.total_disk_photos }} foto
+            {%- else -%}
+              {{ stats.total_photos }} foto
+            {%- endif -%}
+          </strong>
+        </span>
 
-          <span class="text-lodge-600 select-none" aria-hidden="true">|</span>
-
-          <span id="stat-indexing-badge" class="inline-flex items-center gap-1 font-medium {% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}text-amber-300{% else %}text-emerald-400{% endif %}">
-            <svg id="stat-badge-spinner" class="w-3 h-3 text-amber-300 shrink-0 {% if not (stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos)) %}hidden{% else %}animate-spin{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        <span class="stat-sep">
+          <span id="stat-indexing-badge" class="inline-flex items-center gap-1 font-semibold {% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}text-[#7A4407]{% else %}text-[#0F4D39]{% endif %}">
+            <svg id="stat-badge-spinner" class="{% if not (stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos)) %}hidden {% endif %}w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
             </svg>
-            <svg id="stat-badge-check" class="w-3 h-3 text-emerald-400 shrink-0 {% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}hidden{% endif %}" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            <svg id="stat-badge-check" class="{% if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) %}hidden {% endif %}icon !w-3.5 !h-3.5">
+              <use href="#ico-check"/>
             </svg>
             <span id="stat-pending-count" class="tabular-nums">
               {%- if stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos) -%}
@@ -267,1411 +997,813 @@
               {%- endif -%}
             </span>
           </span>
+        </span>
 
-          <span class="text-lodge-600 select-none hidden sm:inline" aria-hidden="true">|</span>
-
-          <span class="hidden sm:inline-flex items-center gap-1 text-slate-300">
-            <span class="text-white font-medium tabular-nums" id="stat-faces">{{ stats.total_faces }}</span>
-            <span class="text-lodge-300">wajah</span>
-          </span>
-        </div>
-
-        <!-- Action Toolbar -->
-        <div class="flex items-center gap-1.5">
-          <button 
-            id="btn-reindex" 
-            onclick="triggerReindex()"
-            title="Pindai folder foto untuk mencari foto wahana baru"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-lodge-800/80 hover:bg-lodge-700/80 active:bg-lodge-800 text-lodge-100 hover:text-white rounded-lg border border-lodge-700/70 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400/50 min-h-[36px] text-xs font-medium cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5 text-lodge-300 shrink-0" id="reindex-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span>Pindai Ulang</span>
-          </button>
-
-          <button 
-            id="btn-lock-kiosk" 
-            type="button"
-            onclick="lockKioskScreen()" 
-            class="{% if not require_pin_to_access %}hidden {% endif %}inline-flex items-center gap-1.5 px-3 py-1.5 bg-lodge-800/80 hover:bg-lodge-700/80 active:bg-lodge-800 text-lodge-100 hover:text-white rounded-lg border border-lodge-700/70 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400/50 min-h-[36px] text-xs font-medium cursor-pointer"
-            title="Kunci layar kembali dengan PIN keamanan"
-          >
-            <svg class="w-3.5 h-3.5 text-lodge-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-            <span>Kunci Layar</span>
-          </button>
-
-          <button 
-            id="btn-pwa-install" 
-            type="button"
-            onclick="triggerPWAInstall()" 
-            class="hidden items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-lg border border-emerald-500/80 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-300 min-h-[36px] text-xs font-semibold shadow-xs cursor-pointer"
-            title="Pasang aplikasi Galeri Foto The Lodge di perangkat ini"
-          >
-            <svg class="w-3.5 h-3.5 text-emerald-100 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            <span class="hidden sm:inline">Install Aplikasi</span>
-            <span class="sm:hidden">Install</span>
-          </button>
-        </div>
+        <span class="stat-sep tabular-nums">
+          <strong id="stat-faces" class="font-extrabold">{{ stats.total_faces }}</strong>
+          <span class="text-[#50685B]">wajah</span>
+        </span>
       </div>
 
-    </div>
-  </header>
+      <!-- Counter Action Controls -->
+      <div id="header-operator-controls" class="nav-actions">
+        <button
+          id="btn-reindex"
+          type="button"
+          onclick="triggerReindex()"
+          class="btn-nav"
+          title="Pindai ulang folder foto wahana"
+        >
+          <svg id="reindex-icon" class="icon"><use href="#ico-refresh"/></svg>
+          <span>Pindai Ulang</span>
+        </button>
 
-  <!-- Real-time Ingestion Progress Strip (Desain Elegan, Terintegrasi dengan Header Pine Green) -->
-  <div id="indexing-progress-strip" class="{% if not (stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos)) %}hidden{% endif %} bg-[#141F1A] border-b border-lodge-800/80 px-4 sm:px-6 lg:px-8 py-2 text-xs text-lodge-200 transition-all duration-300 sticky top-16 z-30 shadow-xs backdrop-blur-xs">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
-      <div class="flex items-center space-x-2.5 min-w-0">
-        <svg class="w-3.5 h-3.5 text-emerald-400 animate-spin shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-        <div class="flex items-center space-x-2 flex-wrap truncate text-xs">
-          <span class="text-lodge-200 font-medium">Sinkronisasi foto wahana:</span>
-          <span id="strip-progress-text" class="text-white font-semibold tabular-nums">
+        <button
+          id="btn-kiosk-lock"
+          type="button"
+          onclick="lockKioskScreen()"
+          class="{% if not require_pin_to_access %}hidden {% endif %}btn-nav"
+          title="Kunci layar counter (minta PIN kembali)"
+        >
+          <svg class="icon"><use href="#ico-lock"/></svg>
+          <span>Kunci Layar</span>
+        </button>
+
+        <button
+          id="btn-toggle-operator-mode"
+          type="button"
+          onclick="handleOperatorToggleClick()"
+          class="hidden btn-nav"
+          title="Mode Petugas Counter"
+        >
+          <span id="operator-toggle-icon"></span>
+          <span id="operator-toggle-text">Mode Petugas</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Real-Time Indexing Progress Strip -->
+    <div id="indexing-progress-strip" class="{% if not (stats.is_indexing or (stats.total_disk_photos and stats.total_disk_photos > stats.total_photos)) %}hidden {% endif %}bg-[#CFDF91] border-t border-[#0F4D39]">
+      <div class="wrap py-2 flex flex-wrap items-center justify-between gap-3 text-xs text-[#0F4D39]">
+        <div class="flex items-center gap-2 font-bold">
+          <svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+          <span>Memproses foto baru:</span>
+          <strong id="strip-progress-text" class="tabular-nums">
             {%- if stats.total_disk_photos and stats.total_disk_photos > stats.total_photos -%}
               {{ stats.total_photos }} / {{ stats.total_disk_photos }} foto
             {%- else -%}
-              0 / 0 foto
+              Memindai folder...
             {%- endif -%}
-          </span>
-          <span class="text-lodge-400 hidden sm:inline">&bull; <span id="strip-pending-count" class="text-lodge-200 font-medium tabular-nums">{{ stats.pending_photos or 0 }}</span> antrian tersisa</span>
+          </strong>
+          <span class="font-medium">(<span id="strip-pending-count" class="tabular-nums">{{ stats.pending_photos or 0 }}</span> foto lagi dalam antrian)</span>
         </div>
-      </div>
-      <div class="flex items-center space-x-3 w-full sm:w-auto shrink-0">
-        <div class="w-full sm:w-48 bg-lodge-900/90 rounded-full h-1.5 overflow-hidden border border-lodge-700/60">
-          <div id="strip-progress-bar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-300 ease-out" style="width: {{ stats.indexing_progress.percent if stats.indexing_progress else 0 }}%;"></div>
-        </div>
-        <span id="strip-percent-badge" class="text-[11px] font-mono font-bold text-emerald-300 tabular-nums shrink-0">{{ stats.indexing_progress.percent if stats.indexing_progress else 0 }}%</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Operator Active Alert Banner (Hanya terlihat jika Petugas login) -->
-  <div id="operator-status-banner" class="hidden bg-amber-100 text-amber-950 px-4 sm:px-6 lg:px-8 py-2.5 text-xs font-semibold flex items-center justify-between border-b border-amber-300 shadow-xs sticky top-16 z-30">
-    <div class="flex items-center space-x-2">
-      <svg class="w-4 h-4 text-amber-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-      </svg>
-      <span class="font-bold text-amber-900">Mode Petugas Aktif</span>
-      <span class="font-normal text-amber-800 hidden sm:inline">&bull; Jalur folder Samba dan fitur operasional dapat diakses.</span>
-    </div>
-    <div class="flex items-center space-x-2">
-      <button 
-        type="button"
-        onclick="lockToGuestMode()" 
-        class="px-3 py-1.5 bg-amber-900 hover:bg-amber-950 text-white rounded-lg text-xs font-medium transition shadow-2xs flex items-center space-x-1.5 focus-ring"
-        title="Kembali ke tampilan standar tamu"
-      >
-        <svg class="w-3.5 h-3.5 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <span>Kunci ke Mode Tamu</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Operational Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
-    
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- Left Column: Reference Image Upload & Search Parameters (5 cols) -->
-      <section class="lg:col-span-5 space-y-6">
-
-        <!-- Search Card -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6">
-          <div class="border-b border-slate-100 pb-4 mb-5">
-            <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">Pencarian Foto Tamu</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Unggah berkas foto atau ambil potret melalui kamera counter untuk mencari foto dokumentasi wahana The Lodge Maribaya.</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-32 h-2 bg-[#F7F5ED] border border-[#0F4D39] overflow-hidden">
+            <div id="strip-progress-bar" class="h-full bg-[#0F4D39] transition-all duration-300" style="width: {{ stats.indexing_progress.percent if stats.indexing_progress else 0 }}%"></div>
           </div>
+          <span id="strip-percent-badge" class="font-extrabold tabular-nums">{{ stats.indexing_progress.percent if stats.indexing_progress else 0 }}%</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-          <form id="search-form" onsubmit="executeSearch(event)" class="space-y-5">
+  <!-- Hidden legacy hooks preserved for JS compatibility -->
+  <div id="operator-status-banner" class="hidden" aria-hidden="true"></div>
 
-            <!-- ============================================== -->
-            <!-- PILIH / CARI DATA PENGUNJUNG (CRM THE LODGE)   -->
-            <!-- ============================================== -->
-            <div id="guest-section-wrapper" class="space-y-2.5 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200 transition-all duration-200">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <label class="text-xs font-semibold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-lodge-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                    <span>Data Pengunjung</span>
-                  </label>
-                  <span id="guest-status-badge" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-colors">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                    Wajib Diisi
-                  </span>
+  <!-- ======================================================== -->
+  <!-- MAIN WORKSPACE                                           -->
+  <!-- ======================================================== -->
+  <main class="wrap flex-1 pb-8 relative z-10">
+    <div class="intro">
+      <div>
+        <h1>Pencarian Foto Tamu<span style="color: var(--mint)">.</span></h1>
+      </div>
+      <div class="edition" aria-hidden="true">on replay. ↗</div>
+    </div>
+
+    <div class="workspace">
+      <!-- ==================================================== -->
+      <!-- LEFT PANEL: SEARCH FORM (01 / SEARCH)                -->
+      <!-- ==================================================== -->
+      <section class="panel" aria-label="Cari foto tamu">
+        <form id="search-form" onsubmit="executeSearch(event)" class="form-body">
+          <!-- 1. DATA PENGUNJUNG -->
+          <div id="guest-section-wrapper" class="visitor-box">
+            <div class="field-title">
+              <span class="inline-flex items-center flex-wrap gap-1">
+                <span>DATA PENGUNJUNG</span>
+                <span id="guest-status-badge" class="required">* Wajib diisi</span>
+              </span>
+              <button
+                type="button"
+                id="btn-toggle-manual-guest"
+                onclick="toggleManualGuestEntry()"
+                class="link"
+              >
+                Input Manual (Walk-in)
+              </button>
+            </div>
+
+            <!-- CRM Online Search -->
+            <div id="guest-crm-search-container" class="relative">
+              <div class="input-wrap">
+                <svg class="icon input-ico"><use href="#ico-search"/></svg>
+                <input
+                  type="text"
+                  id="guest-search-input"
+                  autocomplete="off"
+                  placeholder="Cari nama atau no. HP tamu..."
+                  oninput="handleGuestSearchInput(event)"
+                  onfocus="handleGuestSearchFocus()"
+                  class="field-input"
+                />
+                <div id="guest-search-spinner" class="hidden absolute inset-y-0 right-2.5 flex items-center">
+                  <svg class="w-4 h-4 text-[#0F4D39] animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
                 </div>
-                <button 
-                  type="button" 
-                  id="btn-toggle-manual-guest"
-                  onclick="toggleManualGuestEntry()"
-                  class="text-xs text-lodge-700 hover:text-lodge-900 font-medium underline focus-ring rounded"
+                <button
+                  type="button"
+                  id="guest-search-clear-btn"
+                  onclick="clearGuestSearchInput()"
+                  class="hidden absolute inset-y-0 right-2 px-1 text-[#0F4D39] hover:text-[#A13A29] font-bold text-sm"
+                  aria-label="Hapus pencarian"
                 >
-                  Input Manual (Walk-in)
+                  ✕
                 </button>
               </div>
 
-              <!-- State 1: CRM Autocomplete Search Input -->
-              <div id="guest-crm-search-container" class="relative">
-                <div class="relative">
-                  <input 
-                    type="text" 
-                    id="guest-search-input" 
-                    placeholder="Ketik nama tamu di Form Online (misal: Herdi)..." 
-                    autocomplete="off"
-                    class="w-full pl-9 pr-9 py-2 bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-lodge-600 focus:ring-2 focus:ring-lodge-600/20 outline-none transition"
-                    oninput="handleGuestSearchInput(event)"
-                    onfocus="handleGuestSearchFocus()"
-                  />
-                  <!-- Search Icon -->
-                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </div>
-                  <!-- Spinner / Clear button -->
-                  <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center">
-                    <svg id="guest-search-spinner" class="hidden w-4 h-4 text-lodge-600 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <button 
-                      type="button" 
-                      id="guest-search-clear-btn"
-                      onclick="clearGuestSearchInput()" 
-                      class="hidden text-slate-400 hover:text-slate-600 text-sm p-1 rounded-full"
-                      title="Hapus pencarian"
-                    >
-                      &times;
-                    </button>
-                  </div>
-                </div>
+              <!-- Autocomplete Dropdown -->
+              <div
+                id="guest-autocomplete-dropdown"
+                class="hidden absolute left-0 right-0 mt-1 bg-[#F7F5ED] border-2 border-[#0F4D39] shadow-lg z-30 max-h-60 overflow-y-auto"
+              ></div>
 
-                <!-- Autocomplete Dropdown Menu -->
-                <div 
-                  id="guest-autocomplete-dropdown" 
-                  class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 max-h-60 overflow-y-auto divide-y divide-slate-100"
-                >
-                  <!-- Populated by JavaScript -->
-                </div>
-              </div>
+              <p class="hint mt-1.5">Cari data pengunjung terdaftar dari Form Online.</p>
+            </div>
 
-              <!-- State 2: Selected Guest Chip / Card -->
-              <div id="guest-selected-card" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-3 flex items-center justify-between">
-                <div class="flex items-center space-x-3 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-sm shadow-xs">
-                    ✓
+            <!-- Selected CRM Guest Card -->
+            <div id="guest-selected-card" class="hidden mt-2 bg-[#F7F5ED] border border-[#0F4D39] p-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="selected-guest-name-display" class="font-extrabold text-sm text-[#0F4D39] truncate">Nama Tamu</span>
+                    <span id="selected-guest-today-badge" class="hidden bg-[#CFDF91] text-[#0F4D39] border border-[#0F4D39] text-[10px] font-bold px-1.5 py-0.5">Hari ini</span>
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center space-x-2">
-                      <span id="selected-guest-name-display" class="font-bold text-slate-900 text-xs truncate">Nama Tamu</span>
-                      <span id="selected-guest-today-badge" class="hidden text-[10px] font-semibold bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded">Hari Ini</span>
-                    </div>
-                    <div class="text-[11px] text-slate-600 truncate flex items-center space-x-1.5 mt-0.5">
-                      <span id="selected-guest-phone-display">0812••••7890</span>
-                      <span>&bull;</span>
-                      <span class="font-mono text-emerald-800 font-semibold" id="selected-guest-folder-preview">Herdi_Rudian_7890</span>
-                    </div>
-                  </div>
+                  <p id="selected-guest-phone-display" class="text-[11px] text-[#50685B] mt-0.5">0812-xxxx-xxxx</p>
+                  <p class="text-[11px] text-[#50685B] mt-1">
+                    Folder: <strong id="selected-guest-folder-preview" class="text-[#0F4D39] font-mono">Nama_1234</strong>
+                  </p>
                 </div>
-                <button 
-                  type="button" 
-                  onclick="clearSelectedGuest()" 
-                  class="ml-2 px-2.5 py-1 text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition shrink-0 cursor-pointer"
-                  title="Ganti Tamu"
+                <button
+                  type="button"
+                  onclick="clearSelectedGuest()"
+                  class="btn-nav !min-h-[32px] !py-1 !px-2 text-[11px] shrink-0"
                 >
                   Ganti
                 </button>
               </div>
-
-              <!-- State 3: Manual Guest Entry (for walk-ins without online form) -->
-              <div id="guest-manual-entry-card" class="hidden bg-white border border-lodge-200/90 rounded-2xl p-4 space-y-3 shadow-xs">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span class="text-xs font-bold text-slate-800">Input Tamu Manual (Walk-in)</span>
-                  </div>
-                  <button 
-                    type="button" 
-                    onclick="toggleManualGuestEntry()" 
-                    class="text-xs text-lodge-700 hover:text-lodge-900 font-semibold underline focus-ring rounded"
-                  >
-                    &larr; Cari di Form Online
-                  </button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label for="manual-guest-name-input" class="block text-xs font-semibold text-slate-700 mb-1">Nama Tamu <span class="text-rose-500">*</span></label>
-                    <input 
-                      type="text" 
-                      id="manual-guest-name-input" 
-                      placeholder="Contoh: Herdi Rudian" 
-                      class="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-lodge-600 focus:ring-2 focus:ring-lodge-600/20 focus:outline-none transition min-h-[44px]"
-                      oninput="updateManualFolderPreview()"
-                    />
-                  </div>
-                  <div>
-                    <div class="flex items-center justify-between mb-1">
-                      <label for="manual-guest-time-input" class="block text-xs font-semibold text-slate-700">
-                        Jam Masuk (Sesuai Struk) <span class="text-rose-500">*</span>
-                      </label>
-                      <button 
-                        type="button" 
-                        onclick="setCurrentTimeForManualGuest(true)" 
-                        class="text-[11px] font-medium text-lodge-700 hover:text-lodge-900 focus-ring rounded px-1.5 py-0.5"
-                      >
-                        Jam Sekarang
-                      </button>
-                    </div>
-                    <input 
-                      type="time" 
-                      id="manual-guest-time-input" 
-                      step="60"
-                      class="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl text-xs font-medium text-slate-900 focus:border-lodge-600 focus:ring-2 focus:ring-lodge-600/20 focus:outline-none transition font-mono min-h-[44px]"
-                      oninput="updateManualFolderPreview()"
-                    />
-                  </div>
-                </div>
-                <div class="text-xs text-slate-600 flex items-center justify-between pt-1 border-t border-slate-100">
-                  <span class="text-[11px] text-slate-500">Folder yang akan dibuat:</span>
-                  <span class="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-lodge-900 bg-lodge-50 px-2 py-0.5 rounded-md border border-lodge-200 shadow-2xs">
-                    📁 <span id="manual-folder-preview">Customer_XXXXXXXX</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Validation Alert if search attempted without guest data -->
-              <div id="guest-validation-alert" class="hidden mt-2 p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2 shadow-2xs">
-                <svg class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                </svg>
-                <div class="flex-1 min-w-0">
-                  <p id="guest-validation-message" class="font-bold text-rose-900 leading-tight">Data tamu wajib diisi.</p>
-                  <p class="text-[11px] text-rose-700 mt-0.5">Silakan pilih tamu dari form online atau masukkan nama tamu secara manual sebelum mencari foto.</p>
-                </div>
-              </div>
             </div>
 
-            <!-- Drag and Drop Upload Area -->
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                  Foto Referensi Tamu
+            <!-- Manual Walk-in Guest Entry -->
+            <div id="guest-manual-entry-card" class="hidden space-y-2.5 mt-1">
+              <div>
+                <label for="manual-guest-name-input" class="block text-[11px] font-bold text-[#0F4D39] mb-1">
+                  Nama Lengkap Tamu <span class="text-[#A13A29]">*</span>
                 </label>
-                <div class="flex items-center space-x-1.5">
-                  <button 
-                    type="button" 
-                    id="btn-mode-upload"
-                    onclick="switchInputMode('upload')"
-                    class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-lodge-700 text-white border border-lodge-700 shadow-2xs transition focus-ring"
-                  >
-                    Unggah Berkas
-                  </button>
-                  <button 
-                    type="button" 
-                    id="btn-mode-camera"
-                    onclick="switchInputMode('camera')"
-                    class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-300 transition flex items-center space-x-1 focus-ring"
-                    title="Ambil foto wajah tamu via webcam"
-                  >
-                    <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <span>Buka Kamera</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Live Webcam Scanning Panel with Multi-Camera / USB Support -->
-              <div id="camera-panel" class="hidden bg-slate-950 rounded-2xl overflow-hidden border border-slate-700/80 relative shadow-lg">
-                
-                <!-- Camera Header with Device Selector & Options -->
-                <div class="px-3.5 py-2.5 bg-slate-900/90 backdrop-blur-xs flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-800">
-                  <div class="flex items-center space-x-2 min-w-0 flex-1">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <div class="relative min-w-0 flex-1">
-                      <select 
-                        id="camera-select" 
-                        onchange="onCameraDeviceSelect(this.value)"
-                        class="w-full bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 rounded-lg pl-2.5 pr-7 py-1.5 text-xs font-medium focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 focus:outline-none truncate transition appearance-none cursor-pointer"
-                        title="Pilih Kamera Bawaan Laptop atau Kamera USB"
-                      >
-                        <option value="">Memuat daftar kamera...</option>
-                      </select>
-                      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
-                    <button 
-                      type="button" 
-                      onclick="refreshCameraDevicesList(true)" 
-                      title="Deteksi Ulang Kamera USB"
-                      aria-label="Deteksi Ulang Kamera USB"
-                      class="h-8 w-8 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg text-xs transition border border-slate-700/80 flex items-center justify-center focus-ring"
-                    >
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                      </svg>
-                    </button>
-                    
-                    <button 
-                      type="button" 
-                      id="btn-toggle-mirror"
-                      onclick="toggleCameraMirror()" 
-                      title="Balik Cermin (Mirror)"
-                      aria-label="Balik Cermin (Mirror)"
-                      class="h-8 px-2.5 bg-lodge-700 hover:bg-lodge-600 text-white rounded-lg text-xs font-semibold transition border border-lodge-500/40 flex items-center space-x-1.5 focus-ring"
-                    >
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-                      </svg>
-                      <span class="hidden sm:inline">Mirror</span>
-                    </button>
-
-                    <button 
-                      type="button" 
-                      onclick="openCameraGuideModal()" 
-                      title="Panduan Izin Akses Kamera"
-                      aria-label="Panduan Izin Akses Kamera"
-                      class="h-8 w-8 bg-slate-800 hover:bg-slate-700 text-amber-400 hover:text-amber-300 rounded-lg text-xs font-bold transition border border-slate-700/80 flex items-center justify-center focus-ring"
-                    >
-                      <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Camera Scan Mode Selector Bar (Hidden per user request) -->
-                <div id="cam-mode-selector-bar" class="hidden px-3.5 py-2 bg-slate-900/95 items-center justify-between gap-2 border-b border-slate-800">
-                  <span class="text-xs font-semibold text-slate-300">Pilih Mode Scan:</span>
-                  <div class="flex items-center space-x-1 bg-slate-950 p-0.5 rounded-lg border border-slate-700 text-xs">
-                    <button 
-                      type="button" 
-                      id="btn-cam-mode-single" 
-                      onclick="setCameraScanMode('single')" 
-                      class="px-2.5 py-1 rounded-md font-semibold bg-lodge-700 text-white shadow-2xs transition flex items-center space-x-1 focus-ring"
-                      title="Mode 1 Orang (Perorangan)"
-                    >
-                      <span>👤 1 Orang</span>
-                    </button>
-                    <button 
-                      type="button" 
-                      id="btn-cam-mode-group" 
-                      onclick="setCameraScanMode('group')" 
-                      class="px-2.5 py-1 rounded-md font-medium text-slate-300 hover:text-white transition flex items-center space-x-1 focus-ring"
-                      title="Mode Rombongan (Beberapa Orang Sekaligus)"
-                    >
-                      <span>👨‍👩‍👧 Beberapa Orang (Rombongan)</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Video Viewport -->
-                <div class="relative w-full aspect-[4/3] bg-black flex items-center justify-center overflow-hidden select-none">
-                  <video id="webcam-feed" autoplay playsinline muted class="w-full h-full object-cover transform -scale-x-100"></video>
-                  
-                  <!-- Shutter Flash Effect Overlay -->
-                  <div id="camera-shutter-flash" class="absolute inset-0 bg-white pointer-events-none opacity-0 transition-opacity duration-150 z-20"></div>
-
-                  <!-- Toast Notification for USB Plug & Play & Status -->
-                  <div id="camera-toast" class="hidden absolute top-12 z-30 bg-slate-950/90 backdrop-blur-xs text-emerald-300 border border-emerald-500/40 text-xs font-medium px-3.5 py-1.5 rounded-full shadow-lg transition duration-300 pointer-events-none">
-                    Kamera baru terdeteksi
-                  </div>
-
-                  <!-- Face Framing Guide: 1 Orang Mode -->
-                  <div id="guide-frame-single" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
-                    <!-- Floating Instruction Pill at the top (chin & neck kept clear) -->
-                    <div class="absolute top-3.5 px-3.5 py-1 bg-slate-950/80 backdrop-blur-xs rounded-full border border-white/15 text-white text-xs font-medium shadow-md flex items-center space-x-2">
-                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                      <span>Posisikan wajah tamu di dalam area oval</span>
-                    </div>
-
-                    <!-- Biometric Face Oval Guide -->
-                    <div class="relative w-44 sm:w-52 h-60 sm:h-68 rounded-[50%] border-2 border-emerald-400/80 shadow-[0_0_24px_rgba(16,185,129,0.18)] flex items-center justify-center">
-                      <!-- Subtle Alignment Ticks -->
-                      <span class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-emerald-400/80 rounded-full"></span>
-                      <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-emerald-400/80 rounded-full"></span>
-                      <span class="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-4 bg-emerald-400/80 rounded-full"></span>
-                      <span class="absolute right-0 top-1/2 -translate-y-1/2 w-0.5 h-4 bg-emerald-400/80 rounded-full"></span>
-                    </div>
-                  </div>
-
-                  <!-- Face Framing Guide: Rombongan / Multi-Wajah Mode -->
-                  <div id="guide-frame-group" class="hidden absolute inset-0 pointer-events-none flex flex-col items-center justify-center px-4">
-                    <!-- Floating Instruction Pill at the top -->
-                    <div class="absolute top-3.5 px-3.5 py-1 bg-slate-950/80 backdrop-blur-xs rounded-full border border-emerald-500/40 text-emerald-300 text-xs font-medium shadow-md flex items-center space-x-2">
-                      <span>👨‍👩‍👧</span>
-                      <span>Area Scan Rombongan: Posisikan semua anggota dalam area hijau</span>
-                    </div>
-
-                    <div class="w-full max-w-sm h-52 sm:h-56 border-2 border-emerald-400/90 rounded-2xl flex flex-col items-center justify-center p-4 bg-emerald-950/15 backdrop-blur-[0.5px]">
-                      <div class="flex items-center justify-around w-full opacity-70">
-                        <div class="w-16 sm:w-20 h-24 sm:h-28 border-2 border-emerald-400/80 rounded-full"></div>
-                        <div class="w-20 sm:w-24 h-28 sm:h-32 border-2 border-emerald-300 rounded-full"></div>
-                        <div class="w-16 sm:w-20 h-24 sm:h-28 border-2 border-emerald-400/80 rounded-full"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Camera Controls Footer -->
-                <div class="p-3.5 bg-slate-950/95 flex items-center justify-between gap-3 border-t border-slate-800">
-                  <button 
-                    type="button" 
-                    onclick="switchInputMode('upload')" 
-                    class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-semibold border border-slate-700/80 transition focus-ring"
-                  >
-                    Batal
-                  </button>
-
-                  <button 
-                    type="button" 
-                    id="btn-capture-snapshot"
-                    onclick="captureSnapshot()" 
-                    class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-md hover:shadow-emerald-600/20 active:scale-[0.98] focus-ring"
-                  >
-                    <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                      <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </span>
-                    <span id="btn-capture-text" class="tracking-wide">Ambil Foto Tamu</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Drag and Drop File Upload Area -->
-              <div 
-                id="drop-zone"
-                onclick="document.getElementById('file-input').click()"
-                ondragover="handleDragOver(event)"
-                ondragleave="handleDragLeave(event)"
-                ondrop="handleDrop(event)"
-                class="border-2 border-slate-300 hover:border-lodge-600 bg-slate-50/70 hover:bg-lodge-50/40 rounded-xl p-6 text-center cursor-pointer transition relative group focus-ring"
-                tabindex="0"
-                role="button"
-                aria-label="Area unggah berkas foto tamu"
-                onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); document.getElementById('file-input').click(); }"
-              >
-                <input 
-                  type="file" 
-                  id="file-input" 
-                  accept="image/jpeg,image/png,image/webp" 
-                  multiple
-                  class="hidden" 
-                  onchange="handleFileSelect(event)"
+                <input
+                  type="text"
+                  id="manual-guest-name-input"
+                  placeholder="Contoh: Budi Santoso"
+                  oninput="updateManualFolderPreview()"
+                  class="field-input"
                 />
-
-                <!-- Placeholder Preview -->
-                <div id="upload-placeholder" class="space-y-3">
-                  <div class="w-12 h-12 mx-auto bg-lodge-100 text-lodge-800 rounded-full flex items-center justify-center group-hover:bg-lodge-200 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="text-sm font-semibold text-slate-900">Pilih foto tamu</span>
-                    <span class="text-sm text-slate-600"> atau seret berkas ke sini</span>
-                  </div>
-                  <p class="text-xs text-slate-600">Format: JPEG, PNG, WebP &bull; Mendukung foto perorangan atau rombongan/keluarga</p>
-                </div>
-
-                <!-- Active Image Preview -->
-                <div id="image-preview-container" class="hidden space-y-3">
-                  <div class="relative w-36 h-36 mx-auto rounded-lg overflow-hidden border border-slate-200 shadow-xs bg-slate-900">
-                    <img id="image-preview" src="#" alt="Pratinjau Referensi Tamu" class="w-full h-full object-cover" />
-                    <button 
-                      type="button" 
-                      onclick="clearSelectedFile(event)" 
-                      title="Hapus foto referensi"
-                      aria-label="Hapus foto referensi"
-                      class="absolute top-1.5 right-1.5 w-6 h-6 bg-slate-900/80 hover:bg-rose-600 text-white rounded-full flex items-center justify-center transition"
-                    >
-                      &times;
-                    </button>
-                  </div>
-                  <div class="text-xs text-slate-700 font-medium" id="selected-file-name">filename.jpg</div>
-                </div>
               </div>
-            </div>
-
-            <!-- Filter Wahana / Subfolder -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label for="ride-filter-select" class="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
-                  Filter Wahana (Opsional)
-                </label>
-                <span class="text-xs text-slate-600">Pilih wahana spesifik atau semua</span>
-              </div>
-              <select 
-                id="ride-filter-select"
-                class="w-full bg-slate-50 hover:bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-900 transition focus:outline-none focus:ring-2 focus:ring-lodge-600 cursor-pointer"
-              >
-                <option value="all">Semua Wahana</option>
-                {% if subfolders %}
-                  {% for sub in subfolders %}
-                    <option value="{{ sub }}">{{ sub }}</option>
-                  {% endfor %}
-                {% endif %}
-              </select>
-            </div>
-
-            <!-- Match Similarity Threshold Slider -->
-            <div class="bg-slate-50 rounded-lg p-4 border border-slate-200 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                  <label for="threshold-slider" class="text-xs font-semibold text-slate-800 uppercase tracking-wider block">
-                    Tingkat Akurasi Kemiripan
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="manual-guest-time-input" class="text-[11px] font-bold text-[#0F4D39]">
+                    Jam Masuk Wahana <span class="text-[#A13A29]">*</span>
                   </label>
-                  <span class="hidden px-1.5 py-0.5 rounded text-xs font-bold {% if ai_engine == 'insightface' %}bg-emerald-100 text-emerald-800 border border-emerald-200{% else %}bg-slate-100 text-slate-800 border border-slate-200{% endif %}">
-                    {% if ai_engine == 'insightface' %}ArcFace 512-D{% else %}dlib 128-D{% endif %}
-                  </span>
+                  <button type="button" onclick="setCurrentTimeForManualGuest(true)" class="link !text-[10px]">
+                    Gunakan Jam Sekarang
+                  </button>
                 </div>
-                <span id="threshold-val" class="text-sm font-bold text-lodge-900 bg-lodge-100 border border-lodge-200 px-2.5 py-0.5 rounded">
-                  {{ (default_threshold * 100)|int if default_threshold else (50 if ai_engine == 'insightface' else 82) }}%
-                </span>
+                <input
+                  type="time"
+                  id="manual-guest-time-input"
+                  oninput="updateManualFolderPreview()"
+                  class="field-input"
+                />
               </div>
+              <div class="text-[11px] text-[#50685B] bg-[#F7F5ED] border border-[#AAB7A4] px-2.5 py-1.5 flex items-center justify-between gap-2">
+                <span>Folder tujuan:</span>
+                <strong id="manual-folder-preview" class="text-[#0F4D39] font-mono truncate">Tamu_Walkin</strong>
+              </div>
+            </div>
 
-              <input 
-                type="range" 
-                id="threshold-slider" 
-                min="{{ '0.30' if ai_engine == 'insightface' else '0.70' }}" 
-                max="{{ '0.85' if ai_engine == 'insightface' else '0.95' }}" 
-                step="0.01" 
-                value="{{ default_threshold if default_threshold else (0.50 if ai_engine == 'insightface' else 0.82) }}" 
-                oninput="updateThresholdDisplay(this.value)"
-                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-lodge-700"
+            <!-- Inline Validation Error -->
+            <div id="guest-validation-alert" class="hidden mt-2 bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] px-2.5 py-2 text-xs font-bold flex items-start gap-2" role="alert">
+              <span>!</span>
+              <span id="guest-validation-message">Mohon lengkapi data pengunjung terlebih dahulu.</span>
+            </div>
+          </div>
+
+          <!-- 2. FOTO REFERENSI TAMU -->
+          <div>
+            <div class="field-title">
+              <span>FOTO REFERENSI TAMU</span>
+              <span class="hint">Perorangan / rombongan</span>
+            </div>
+
+            <div class="tabs">
+              <button
+                type="button"
+                id="btn-mode-upload"
+                onclick="switchInputMode('upload')"
+                class="tab-btn active"
+              >
+                <svg class="icon"><use href="#ico-upload"/></svg>
+                <span>Unggah Berkas</span>
+              </button>
+              <button
+                type="button"
+                id="btn-mode-camera"
+                onclick="switchInputMode('camera')"
+                class="tab-btn"
+              >
+                <svg class="icon"><use href="#ico-camera"/></svg>
+                <span>Buka Kamera</span>
+              </button>
+            </div>
+
+            <!-- Dropzone Mode -->
+            <div
+              id="drop-zone"
+              class="drop-zone"
+              onclick="document.getElementById('file-input').click()"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDrop(event)"
+            >
+              <input
+                type="file"
+                id="file-input"
+                name="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                class="hidden"
+                onchange="handleFileSelect(event)"
               />
 
-              <div class="flex justify-between text-xs text-slate-600">
-                {% if ai_engine == 'insightface' %}
-                  <span>35% (Pencarian Luas)</span>
-                  <span class="font-bold text-lodge-900">48% - 52% (Rekomendasi Wahana)</span>
-                  <span>80% (Pencarian Ketat)</span>
-                {% else %}
-                  <span>70% (Pencarian Luas)</span>
-                  <span class="font-bold text-lodge-900">82% - 85% (Rekomendasi Wahana)</span>
-                  <span>95% (Pencarian Ketat)</span>
-                {% endif %}
+              <div id="upload-placeholder" class="flex flex-col items-center gap-1.5">
+                <span class="upload-sticker" aria-hidden="true">
+                  <svg class="icon !w-5 !h-5"><use href="#ico-upload"/></svg>
+                </span>
+                <strong class="text-[13px] font-bold text-[#0F4D39]">Pilih foto tamu atau seret berkas ke sini</strong>
+                <small class="text-[11px] text-[#50685B]">JPEG, PNG, WebP · Maks. 10 MB</small>
+              </div>
+
+              <div id="image-preview-container" class="hidden w-full flex flex-col items-center gap-2">
+                <div class="relative inline-block border-2 border-[#0F4D39] bg-[#F7F5ED] p-1">
+                  <img id="image-preview" src="" alt="Preview foto referensi" class="max-h-36 max-w-full object-contain block" />
+                  <button
+                    type="button"
+                    onclick="clearSelectedFile(event)"
+                    class="absolute -top-2.5 -right-2.5 w-7 h-7 bg-[#0F4D39] hover:bg-[#A13A29] text-[#F7F5ED] border border-[#CFDF91] font-bold text-xs flex items-center justify-center"
+                    title="Hapus foto referensi"
+                    aria-label="Hapus foto referensi"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <span id="selected-file-name" class="text-[11px] font-bold text-[#0F4D39] bg-[#CFDF91] border border-[#0F4D39] px-2 py-0.5 max-w-full truncate"></span>
               </div>
             </div>
 
-            <!-- Top Results Limit -->
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-xs font-medium text-slate-700">Batas maksimal foto yang ditampilkan:</span>
-              <select id="top-k-select" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white text-slate-800 focus-ring">
-                <option value="25">25 foto</option>
-                <option value="50">50 foto</option>
-                <option value="100">100 foto</option>
-                <option value="0" selected>Tampilkan Semua</option>
-              </select>
-            </div>
+            <!-- Live Camera Panel (Minimalist & Clean Inline) -->
+            <div id="camera-panel" class="hidden mt-2 border border-[#0F4D39] bg-[#F7F5ED] text-[#0F4D39]">
+              <!-- Clean Full-Width Video Feed (No Cluttered Badges or Nested Boxes) -->
+              <div class="relative bg-[#162C24] aspect-video overflow-hidden">
+                <video id="webcam-feed" autoplay playsinline muted class="w-full h-full object-cover camera-mirror"></video>
 
-            <!-- Submit Button -->
-            <button 
-              type="submit" 
-              id="submit-btn" 
-              class="w-full min-h-[46px] bg-lodge-700 hover:bg-lodge-800 active:bg-lodge-900 text-white font-semibold rounded-xl px-4 py-2.5 shadow-xs transition flex items-center justify-center space-x-2 focus-ring disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <svg class="w-5 h-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
+                <!-- Subtle Single Face Guide -->
+                <div id="guide-frame-single" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div class="w-36 h-44 rounded-full border border-dashed border-[#F7F5ED]/80"></div>
+                </div>
+
+                <!-- Subtle Group Guide -->
+                <div id="guide-frame-group" class="hidden absolute inset-5 border border-dashed border-[#F7F5ED]/80 pointer-events-none"></div>
+
+                <!-- Shutter Flash -->
+                <div id="camera-shutter-flash" class="hidden absolute inset-0 bg-[#F7F5ED]/90 pointer-events-none"></div>
+
+                <!-- Minimal Camera Toast -->
+                <div id="camera-toast" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 max-w-[90%] bg-[#0F4D39]/90 text-[#F7F5ED] text-[11px] font-medium px-3 py-1 text-center whitespace-nowrap truncate"></div>
+              </div>
+
+              <!-- Compact Controls Area -->
+              <div class="p-3 space-y-2.5 bg-[#F7F5ED]">
+                <!-- Hidden 1-Orang / Rombongan toggle (auto-detected by AI backend) -->
+                <div class="hidden" aria-hidden="true">
+                  <button type="button" id="btn-cam-mode-single" onclick="setCameraScanMode('single')" class="cam-mode-btn active">
+                    <span>1 Orang</span>
+                  </button>
+                  <button type="button" id="btn-cam-mode-group" onclick="setCameraScanMode('group')" class="cam-mode-btn">
+                    <span>Rombongan</span>
+                  </button>
+                </div>
+
+                <!-- Compact Camera Device Selector + Utility Actions -->
+                <div class="flex items-center gap-2">
+                  <select
+                    id="camera-select"
+                    onchange="onCameraDeviceSelect(this.value)"
+                    class="flex-1 min-w-0 min-h-[34px] bg-[#EEEFE5] border border-[#AAB7A4] text-[#0F4D39] px-2.5 py-1 text-[11px] font-medium"
+                  >
+                    <option value="">Mendeteksi kamera...</option>
+                  </select>
+
+                  <div class="flex items-center gap-0.5 shrink-0">
+                    <button
+                      type="button"
+                      id="btn-toggle-mirror"
+                      onclick="toggleCameraMirror()"
+                      class="cam-util-btn"
+                      title="Balik tampilan kamera (Mirror)"
+                    >
+                      <span>Mirror</span>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="refreshCameraDevicesList(true)"
+                      class="cam-util-btn !px-1.5"
+                      title="Deteksi ulang kamera USB"
+                      aria-label="Deteksi ulang kamera"
+                    >
+                      <svg class="icon !w-3.5 !h-3.5"><use href="#ico-refresh"/></svg>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="openCameraGuideModal()"
+                      class="cam-util-btn"
+                      title="Panduan izin kamera"
+                    >
+                      <span>Izin?</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Primary Shutter + Close -->
+                <div class="flex items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    id="btn-capture-snapshot"
+                    onclick="captureSnapshot()"
+                    class="primary flex-1 min-h-[42px] text-xs font-bold flex items-center justify-center gap-2"
+                  >
+                    <svg class="icon text-[#CFDF91]"><use href="#ico-camera"/></svg>
+                    <span id="btn-capture-text">Ambil Foto Tamu</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchInputMode('upload')"
+                    class="min-h-[42px] px-3.5 border border-[#AAB7A4] bg-transparent hover:bg-[#EEEFE5] text-[#50685B] hover:text-[#0F4D39] text-xs font-semibold transition"
+                  >
+                    Tutup
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. FILTER WAHANA -->
+          <div>
+            <label for="ride-filter-select" class="field-title">
+              <span>FILTER WAHANA <span class="hint">(opsional)</span></span>
+              <span class="hint">Pilih wahana spesifik atau semua</span>
+            </label>
+            <select id="ride-filter-select" name="subfolder" class="field-select">
+              <option value="all">Semua Wahana</option>
+              {% if subfolders %}
+                {% for sub in subfolders %}
+                  <option value="{{ sub }}">{{ sub }}</option>
+                {% endfor %}
+              {% endif %}
+            </select>
+          </div>
+
+          <!-- 4. TINGKAT KEMIRIPAN (THRESHOLD) -->
+          <div class="accuracy-box">
+            <label for="threshold-slider" class="field-title">
+              <span>TINGKAT KEMIRIPAN <span class="hint">({% if ai_engine == 'insightface' %}threshold{% else %}sensitivitas{% endif %})</span></span>
+              <output id="threshold-val" class="threshold-output">{{ (default_threshold * 100)|int if default_threshold else (50 if ai_engine == 'insightface' else 82) }}%</output>
+            </label>
+            <input
+              type="range"
+              id="threshold-slider"
+              name="threshold"
+              min="{{ '0.30' if ai_engine == 'insightface' else '0.70' }}"
+              max="{{ '0.85' if ai_engine == 'insightface' else '0.95' }}"
+              step="0.01"
+              value="{{ default_threshold if default_threshold else (0.50 if ai_engine == 'insightface' else 0.82) }}"
+              oninput="updateThresholdDisplay(this.value)"
+              class="range-slider"
+            />
+            <div class="range-labels">
+              {% if ai_engine == 'insightface' %}
+                <span>35% · Luas</span>
+                <b>48-52% · Rekomendasi wahana</b>
+                <span>80% · Ketat</span>
+              {% else %}
+                <span>70% · Luas</span>
+                <b>80-84% · Rekomendasi</b>
+                <span>95% · Ketat</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- 5. BATAS MAKSIMAL FOTO -->
+          <div class="limit-row">
+            <label for="top-k-select">Batas maksimal foto ditampilkan</label>
+            <select id="top-k-select" name="top_k" class="field-select">
+              <option value="0" selected>Tampilkan Semua</option>
+              <option value="10">10 foto</option>
+              <option value="25">25 foto</option>
+              <option value="50">50 foto</option>
+              <option value="100">100 foto</option>
+            </select>
+          </div>
+
+          <!-- Reminder if photo chosen before guest data -->
+          <div id="submit-guest-reminder" class="hidden bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] px-3 py-2 text-xs font-bold">
+            Lengkapi data pengunjung di atas sebelum mencari foto.
+          </div>
+
+          <!-- 6. SUBMIT BUTTON -->
+          <button type="submit" id="submit-btn" class="primary submit-btn">
+            <span class="inline-flex items-center gap-2">
+              <svg class="icon"><use href="#ico-search"/></svg>
               <span>Cari Foto Tamu</span>
-            </button>
+            </span>
+            <svg class="icon"><use href="#ico-arrow"/></svg>
+          </button>
 
-            <!-- Dynamic reminder note under submit button -->
-            <div id="submit-guest-reminder" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-200/90 rounded-xl px-3 py-2 flex items-center justify-center gap-1.5 text-center shadow-2xs">
-              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              <span>Mohon pilih atau isi Data Tamu di atas sebelum memulai pencarian foto.</span>
-            </div>
-
-          </form>
-        </div>
-
-        <!-- Guest Welcome & Instructions Card (Default Kiosk Mode - Hidden per User Request) -->
-        <div id="guest-welcome-card" class="hidden bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4 text-xs text-slate-700">
-          <div class="flex items-center space-x-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-lodge-600"></span>
-            <h3 class="font-bold text-lodge-900 text-xs uppercase tracking-wider">Panduan Pencarian Foto Tamu</h3>
+          <div class="form-foot">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="icon !w-3 !h-3"><use href="#ico-lock"/></svg>
+              <span>Foto referensi diproses langsung di server lokal The Lodge.</span>
+            </span>
           </div>
-          <p class="text-slate-600 text-xs leading-relaxed">
-            Temukan kenangan liburan Anda di wahana The Lodge Maribaya melalui langkah berikut:
-          </p>
-          <div class="space-y-3 pt-0.5">
-            <div class="flex items-start space-x-3">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0 text-xs">1</span>
-              <div>
-                <strong class="text-slate-900 font-semibold">Ambil atau Unggah Foto:</strong>
-                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Arahkan wajah ke kamera counter atau unggah foto selfie yang jelas.</p>
-              </div>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0 text-xs">2</span>
-              <div>
-                <strong class="text-slate-900 font-semibold">Pilih Foto Favorit:</strong>
-                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Sistem mencocokkan wajah tamu dengan database foto wahana. Klik foto untuk melihat perbesaran atau zoom wajah.</p>
-              </div>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0 text-xs">3</span>
-              <div>
-                <strong class="text-slate-900 font-semibold">Konfirmasi ke Petugas:</strong>
-                <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">Catat nomor foto yang dipilih (misal: Foto #01) dan informasikan ke kasir untuk cetak atau salin berkas.</p>
-              </div>
-            </div>
-          </div>
-          <div class="pt-2 border-t border-slate-100 flex items-center space-x-2 text-xs text-lodge-900 bg-lodge-50/70 p-3 rounded-lg border border-lodge-200">
-            <svg class="w-4 h-4 text-lodge-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span class="leading-relaxed">Privasi pengunjung terjaga. Pencarian diproses secara lokal pada server The Lodge Maribaya untuk dokumentasi kunjungan hari ini.</span>
-          </div>
-        </div>
-
-        <!-- System Architecture Information Card (Hanya Mode Petugas) -->
-        <div id="operator-architecture-card" class="hidden bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-3.5 text-xs text-slate-700">
-          <div class="flex items-center justify-between">
-            <div class="font-bold text-lodge-900 uppercase tracking-wider text-xs">Alur Kerja Sistem The Lodge (Petugas)</div>
-            <span class="text-xs bg-amber-100 text-amber-900 font-semibold px-2 py-0.5 rounded border border-amber-300">Mode Petugas</span>
-          </div>
-          <div class="space-y-2.5">
-            <div class="flex items-start space-x-2.5">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0">1</span>
-              <p><strong class="text-slate-900">Penyimpanan Otomatis:</strong> Berkas foto dari fotografer wahana yang masuk ke <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono">raw/</code> diproses otomatis oleh Watchdog ke indeks vektor FAISS.</p>
-            </div>
-            <div class="flex items-start space-x-2.5">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0">2</span>
-              <p><strong class="text-slate-900">Pencarian Wajah:</strong> Operator mengunggah atau memotret wajah tamu, FAISS mencocokkan kemiripan vektor dalam hitungan milidetik.</p>
-            </div>
-            <div class="flex items-start space-x-2.5">
-              <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center shrink-0">3</span>
-              <p><strong class="text-slate-900">Salin Hasil (Samba):</strong> Sistem menyiapkan folder <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-mono">Customer_{ID}</code> siap disalin atau dibuka di File Explorer.</p>
-            </div>
-          </div>
-        </div>
-
+        </form>
       </section>
 
-      <!-- Right Column: Results & Matched Photos Gallery (7 cols) -->
-      <section class="lg:col-span-7 space-y-6">
+      <!-- ==================================================== -->
+      <!-- RIGHT COLUMN: RESULTS PANEL (02 / GALLERY) + GUIDE   -->
+      <!-- ==================================================== -->
+      <section class="right-col">
+        <div class="panel" id="resultPanel">
+          <!-- STATE 1: EMPTY (Editorial Maribaya Photo Club Collage) -->
+          <div id="state-empty" class="empty-hero">
+            <div class="empty-kicker">YOUR MEMORIES, ON REPLAY.</div>
+            <h2>Find your<br><em>moments.</em></h2>
+            <p>Di antara pepohonan, tawa, dan cerita kecil hari itu, ada momen yang layak disimpan.</p>
 
-        <!-- Default Empty State -->
-        <div id="state-empty" class="bg-white rounded-xl border border-slate-200 shadow-xs p-12 text-center space-y-4">
-          <div class="w-14 h-14 mx-auto bg-lodge-50 text-lodge-700 rounded-xl flex items-center justify-center">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Belum Ada Pencarian Foto</h3>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto mt-1 leading-relaxed">Unggah berkas foto atau gunakan kamera di panel kiri untuk mencari koleksi foto wahana The Lodge Maribaya.</p>
-          </div>
-        </div>
-
-        <!-- Loading State -->
-        <div id="state-loading" class="hidden bg-white rounded-xl border border-slate-200 shadow-xs p-12 text-center space-y-4">
-          <div class="inline-block animate-spin rounded-full h-10 w-10 border-3 border-lodge-700 border-t-transparent"></div>
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Sedang Mencari Foto di Database...</h3>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto mt-1 leading-relaxed">Mengekstrak landmark wajah dan mencocokkan kemiripan vektor FAISS...</p>
-          </div>
-        </div>
-
-        <!-- Error State -->
-        <div id="state-error" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-5 text-rose-900 space-y-2">
-          <div class="flex items-center space-x-2">
-            <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <h4 class="font-bold text-sm text-rose-950" id="error-title">Pencarian Tidak Berhasil</h4>
-          </div>
-          <p class="text-xs text-rose-800 leading-relaxed" id="error-message">Wajah tidak terdeteksi pada gambar referensi.</p>
-          <div class="pt-1.5">
-            <button onclick="dismissError()" class="text-xs font-semibold text-rose-800 hover:text-rose-950 underline focus-ring rounded">Coba lagi</button>
-          </div>
-        </div>
-
-        <!-- Success Results Container -->
-        <div id="state-results" class="hidden space-y-6">
-
-          <!-- Customer Folder Header & Samba Network Path Card -->
-          <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-4">
-            
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-mono font-bold text-lodge-900 bg-lodge-100 px-2.5 py-1 rounded-md border border-lodge-200 inline-block" id="res-customer-id">
-                    Customer_00000000
-                  </span>
-                  <span id="res-guest-name-pill" class="hidden text-xs font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-md border border-emerald-300 items-center gap-1.5 shadow-2xs">
-                    <span>👤</span>
-                    <span id="res-guest-name-text">Nama Tamu</span>
-                  </span>
-                  <span id="res-guest-dwell-pill" class="hidden text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-md border border-amber-300 items-center gap-1.5 shadow-2xs">
-                    <svg class="w-3.5 h-3.5 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span id="res-guest-dwell-text">Durasi: -</span>
-                  </span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                  <h3 class="text-lg font-bold text-slate-900 tracking-tight">Hasil Foto Wahana Ditemukan</h3>
-                  <span id="group-mode-pill" class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full items-center gap-1 shadow-2xs">
-                    👨‍👩‍👧 Mode Rombongan (<span id="group-member-count">0</span> Anggota)
-                  </span>
-                </div>
-              </div>
-              <div class="flex items-center space-x-3 text-xs text-slate-600">
-                <span id="res-match-count" class="font-semibold text-slate-900 text-sm">0 foto cocok</span>
-                <span>dalam <strong id="res-query-time" class="text-slate-800 font-semibold">0 ms</strong></span>
-              </div>
+            <div class="collage">
+              <img class="main-photo" src="/static/img/hammock.webp" alt="Wahana Hammock di The Lodge Maribaya" />
+              <img class="small-photo" src="/static/img/zip-bike.webp" alt="Wahana Zip Bike di The Lodge Maribaya" />
+              <img class="motif" src="/static/img/maribaya-wave.png" alt="" aria-hidden="true" />
+              <div class="stamp" aria-hidden="true"><b>✳</b>KEEP THE<br>GOOD DAYS.</div>
             </div>
 
-            <!-- Guest Selection Banner (Hidden per operator preference) -->
-            <div id="guest-order-guide" class="hidden bg-lodge-50/70 border border-lodge-200/90 rounded-xl p-4 items-center justify-between gap-4">
-              <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-lodge-700 text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                  </svg>
-                </div>
+            <div class="captionline justify-end">
+              <span>EST. GOOD TIMES ↗</span>
+            </div>
+
+            <!-- Hidden legacy containers kept for zero JS breakage -->
+            <div id="guest-welcome-card" class="hidden" aria-hidden="true"></div>
+            <div id="operator-architecture-card" class="hidden" aria-hidden="true"></div>
+          </div>
+
+          <!-- STATE 2: LOADING -->
+          <div id="state-loading" class="hidden py-16 px-6 text-center">
+            <div class="photo-spinner"></div>
+            <strong class="block text-base font-extrabold text-[#0F4D39]">Mencocokkan wajah tamu di galeri...</strong>
+            <p class="hint mt-1">Mohon tunggu beberapa detik, sistem sedang memindai foto wahana.</p>
+          </div>
+
+          <!-- STATE 3: ERROR -->
+          <div id="state-error" class="hidden p-6">
+            <div class="bg-[#F7ECE8] border-2 border-[#A13A29] p-5 text-[#A13A29] space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <strong id="error-title" class="text-sm font-extrabold">Terjadi kesalahan pencarian</strong>
+                <button type="button" onclick="dismissError()" class="btn-nav !min-h-[32px] !py-1 !px-2 !border-[#A13A29] !text-[#A13A29]">Tutup</button>
+              </div>
+              <p id="error-message" class="text-xs leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- STATE 4: RESULTS -->
+          <div id="state-results" class="hidden">
+            <div class="results-top space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h4 class="font-bold text-slate-900 text-xs sm:text-sm">Silakan Pilih & Catat Nomor Foto Favorit Anda</h4>
-                  <p class="text-slate-700 text-xs mt-0.5 leading-relaxed">Klik foto untuk melihat pratinjau penuh atau Zoom Wajah. Sebutkan nomor foto (contoh: <strong class="text-lodge-900">Foto #01</strong>) kepada kasir dokumentasi kami.</p>
+                  <div class="flex items-center flex-wrap gap-2">
+                    <h2 class="text-2xl font-extrabold tracking-tight m-0 text-[#0F4D39]">
+                      <span id="res-match-count" class="tabular-nums">0 foto cocok ditemukan</span>
+                    </h2>
+                    <span id="res-guest-name-pill" class="hidden bg-[#CFDF91] text-[#0F4D39] border border-[#0F4D39] text-xs font-bold px-2 py-0.5">
+                      <span id="res-guest-name-text">Tamu</span>
+                    </span>
+                    <span id="res-guest-dwell-pill" class="hidden bg-[#EEEFE5] text-[#0F4D39] border border-[#AAB7A4] text-[11px] font-bold px-2 py-0.5 tabular-nums">
+                      <span id="res-guest-dwell-text">Durasi</span>
+                    </span>
+                    <span id="group-mode-pill" class="hidden bg-[#0F4D39] text-[#CFDF91] text-[11px] font-bold px-2 py-0.5">
+                      Rombongan (<span id="group-member-count">2</span>)
+                    </span>
+                  </div>
+                  <p class="text-xs text-[#50685B] mt-1">
+                    ID Sesi: <strong id="res-customer-id" class="text-[#0F4D39] font-mono">-</strong>
+                    · Waktu pencarian: <span id="res-query-time" class="tabular-nums font-semibold">0.0s</span>
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                  <a
+                    id="btn-download-zip"
+                    href="#"
+                    class="btn-nav primary"
+                  >
+                    <svg class="icon"><use href="#ico-upload"/></svg>
+                    <span>Unduh Semua (ZIP)</span>
+                  </a>
                 </div>
               </div>
-              <div class="hidden sm:flex flex-col items-end shrink-0">
-                <span class="text-xs text-slate-600 font-medium">Menu Staf:</span>
-                <button type="button" onclick="openOperatorPinModal()" class="text-xs text-lodge-800 hover:text-lodge-950 font-semibold underline focus-ring rounded">Mode Petugas</button>
-              </div>
-            </div>
 
-            <!-- Operator Samba Network Path & Explorer Box (Mode Petugas Langsung Aktif) -->
-            <div id="operator-samba-box" class="space-y-3 pt-1">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center space-x-1.5">
-                  <svg class="w-4 h-4 text-lodge-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                  </svg>
-                  <span>Lokasi Folder Foto</span>
-                </label>
-                <button 
-                  type="button" 
-                  onclick="openExplorerGuideModal()" 
-                  class="text-xs text-lodge-700 hover:text-lodge-900 font-semibold hover:underline flex items-center space-x-1 focus-ring rounded"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span>Panduan Buka Cepat / Setup 1-Klik</span>
-                </button>
-              </div>
-
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                <div class="flex-1 flex items-center justify-between bg-slate-100 px-3 py-1.5 sm:py-2 rounded-lg border border-slate-300 min-w-0">
-                  <div class="flex-1 font-mono text-xs text-slate-500 truncate tracking-widest font-semibold select-none mr-2" id="res-samba-path" title="Jalur folder foto">
-                    ••••••••••••••••••••••••••••••••
+              <!-- Operator Samba Folder Box -->
+              <div id="operator-samba-box" class="bg-[#EEEFE5] border border-[#0F4D39] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <svg class="icon shrink-0"><use href="#ico-folder"/></svg>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wide text-[#0F4D39]">Folder Hasil (Samba / Explorer)</span>
                   </div>
-                  <div class="flex items-center space-x-1.5 shrink-0">
-                    <button 
-                      type="button" 
-                      onclick="toggleSambaPathVisibility()" 
-                      id="btn-toggle-samba-path"
-                      class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-white hover:bg-slate-50 active:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-medium transition cursor-pointer focus-ring shadow-2xs"
-                      title="Klik untuk melihat atau menyembunyikan alamat link folder"
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onclick="toggleSambaPathVisibility()"
+                      class="btn-nav !min-h-[32px] !py-1 !px-2 text-[11px]"
                     >
-                      <svg id="eye-icon-show" class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg id="eye-icon-show" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                       </svg>
-                      <svg id="eye-icon-hide" class="w-3.5 h-3.5 text-slate-600 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                      <svg id="eye-icon-hide" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
                       </svg>
-                      <span id="toggle-path-label">Lihat Link</span>
+                      <span id="toggle-path-label">Lihat Jalur</span>
                     </button>
 
-                    <button 
-                      type="button" 
-                      onclick="copySambaPath()" 
-                      id="btn-copy-samba"
-                      class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-white hover:bg-slate-50 active:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-medium transition cursor-pointer focus-ring shadow-2xs"
-                      title="Salin jalur folder ke Clipboard"
+                    <button
+                      type="button"
+                      onclick="copySambaPath()"
+                      class="btn-nav !min-h-[32px] !py-1 !px-2 text-[11px]"
                     >
-                      <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                      </svg>
                       <span id="copy-btn-text">Salin Path</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="openFolderInExplorer()"
+                      class="btn-nav accent !min-h-[32px] !py-1 !px-2.5 text-[11px]"
+                    >
+                      <span>Buka Explorer</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onclick="openExplorerGuideModal()"
+                      class="link !text-[11px] px-1"
+                    >
+                      Setup 1-Klik
                     </button>
                   </div>
                 </div>
 
-                <button 
-                  type="button" 
-                  onclick="openFolderInExplorer()" 
-                  id="btn-open-explorer"
-                  class="px-4 py-2 sm:py-2.5 bg-lodge-700 hover:bg-lodge-800 active:bg-lodge-900 text-white font-semibold text-xs rounded-lg transition focus-ring shadow-2xs flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer"
-                  title="Buka folder foto customer langsung di Windows File Explorer"
-                >
-                  <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
-                  </svg>
-                  <span>Buka di File Explorer</span>
-                </button>
+                <div class="bg-[#F7F5ED] border border-[#AAB7A4] px-2.5 py-1.5 font-mono text-[11px] text-[#0F4D39] truncate">
+                  <span id="res-samba-path">\\192.168.11.100\HasilFoto\...</span>
+                </div>
               </div>
 
-              <div class="flex justify-end text-xs text-slate-600 pt-1">
-                <a 
-                  id="btn-download-zip" 
-                  href="#" 
-                  class="inline-flex items-center space-x-1.5 text-lodge-800 hover:text-lodge-950 font-semibold hover:underline focus-ring rounded"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
-                  <span>Atau Unduh Semua Foto (ZIP)</span>
-                </a>
+              <!-- Guest Order Guide (Hidden in operator mode) -->
+              <div id="guest-order-guide" class="hidden bg-[#CFDF91] border border-[#0F4D39] px-3 py-2 text-xs text-[#0F4D39] font-semibold">
+                Tunjukkan nomor foto pilihan Anda kepada petugas loket untuk cetak atau pengiriman file asli.
+              </div>
+
+              <!-- Group Filter Tabs -->
+              <div id="group-filter-tabs" class="hidden flex items-center flex-wrap">
+                <button type="button" id="tab-group-all" onclick="setGroupFilter('all')" class="group-tab active">
+                  Semua (<span id="count-group-all">0</span>)
+                </button>
+                <button type="button" id="tab-group-together" onclick="setGroupFilter('together')" class="group-tab">
+                  Bersama (<span id="count-group-together">0</span>)
+                </button>
+                <button type="button" id="tab-group-single" onclick="setGroupFilter('single')" class="group-tab">
+                  Perorangan (<span id="count-group-single">0</span>)
+                </button>
               </div>
             </div>
 
+            <!-- Photo Contact Sheet Grid -->
+            <div id="photos-grid" class="gallery-grid"></div>
           </div>
-
-          <!-- Matched Photos Gallery Grid -->
-          <div class="space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Galeri Foto Tamu</h4>
-              <!-- Group Filter Tabs (hanya tampil jika pencarian rombongan/keluarga aktif) -->
-              <div id="group-filter-tabs" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs">
-                <button 
-                  type="button" 
-                  id="tab-group-all"
-                  onclick="setGroupFilter('all')"
-                  class="px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-2xs transition"
-                >
-                  Semua Foto (<span id="count-group-all">0</span>)
-                </button>
-                <button 
-                  type="button" 
-                  id="tab-group-together"
-                  onclick="setGroupFilter('together')"
-                  class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition"
-                >
-                  👨‍👩‍👧 Foto Bersama (<span id="count-group-together">0</span>)
-                </button>
-                <button 
-                  type="button" 
-                  id="tab-group-single"
-                  onclick="setGroupFilter('single')"
-                  class="px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition"
-                >
-                  👤 Perorangan (<span id="count-group-single">0</span>)
-                </button>
-              </div>
-            </div>
-            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <!-- Dynamically populated photo cards -->
-            </div>
-          </div>
-
         </div>
-
       </section>
-
     </div>
-
   </main>
 
-  <!-- Photo Lightbox Modal for Inspection & Interactive Face Zoom -->
-  <div 
-    id="lightbox-modal" 
-    onclick="if(event.target === this) closeLightbox()" 
-    role="dialog" 
-    aria-modal="true" 
-    aria-labelledby="modal-filename"
-    class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 select-none"
+  <!-- Toast Notification -->
+  <div
+    id="explorer-toast"
+    role="status"
+    class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#0F4D39] text-[#F7F5ED] border-2 border-[#CFDF91] px-4 py-3 text-xs font-bold shadow-lg"
+  ></div>
+
+  <!-- ======================================================== -->
+  <!-- LIGHTBOX MODAL (THE LODGE PHOTOBOOTH EDITORIAL VIEWER)   -->
+  <!-- ======================================================== -->
+  <div
+    id="lightbox-modal"
+    class="hidden fixed inset-0 z-50 bg-[#0F4D39]/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6"
+    onclick="if(event.target === this) closeLightbox()"
   >
-    <div class="relative max-w-4xl w-full bg-slate-950 rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
-      
-      <!-- Top header with View Mode Toggles & Nav -->
-      <div class="p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap justify-between items-center text-white gap-2">
-        <div class="flex items-center space-x-2">
-          <span class="text-xs font-semibold font-mono" id="modal-filename">photo.jpg</span>
+    <div class="w-full max-w-5xl bg-[#F7F5ED] border-2 border-[#0F4D39] text-[#0F4D39] flex flex-col max-h-[92vh] shadow-2xl">
+      <div class="px-4 py-3 border-b border-[#0F4D39] bg-[#F7F5ED] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xs font-extrabold text-[#0F4D39] truncate" id="modal-filename">photo.jpg</span>
+          <span id="modal-photo-counter" class="text-[11px] bg-[#CFDF91] border border-[#0F4D39] text-[#0F4D39] font-extrabold px-2 py-0.5 tabular-nums shrink-0">1 / 1</span>
         </div>
 
-        <!-- Middle Controls: Prev/Next & Toggle View Mode -->
-        <div class="flex items-center space-x-2">
-          <!-- Prev / Next Navigation Buttons -->
-          <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
-            <button 
-              type="button" 
-              onclick="navigateLightbox(-1)" 
-              title="Foto Sebelumnya (Panah Kiri)" 
-              aria-label="Foto Sebelumnya"
-              class="w-7 h-7 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white transition focus-ring"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <span id="modal-photo-counter" class="text-xs text-slate-300 font-mono px-1.5 tabular-nums">1 / 1</span>
-            <button 
-              type="button" 
-              onclick="navigateLightbox(1)" 
-              title="Foto Selanjutnya (Panah Kanan)" 
-              aria-label="Foto Selanjutnya"
-              class="w-7 h-7 flex items-center justify-center rounded bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white transition focus-ring"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div class="inline-flex items-center">
+            <button type="button" id="btn-lightbox-full" onclick="switchLightboxMode('full')" class="lb-btn active">Foto Penuh</button>
+            <button type="button" id="btn-lightbox-crop" onclick="switchLightboxMode('crop')" class="lb-btn -ml-px">Zoom Wajah</button>
           </div>
-
-          <!-- Toggle View Mode: Foto Lengkap vs Zoom Wajah Tamu -->
-          <div class="flex items-center space-x-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs">
-            <button 
-              type="button" 
-              id="btn-lightbox-full" 
-              onclick="switchLightboxMode('full')" 
-              class="px-3 py-1 bg-lodge-700 text-white rounded text-xs font-semibold shadow-xs flex items-center space-x-1.5 transition focus-ring"
-            >
-              <svg class="w-3.5 h-3.5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span>Foto Wahana</span>
-            </button>
-            <button 
-              type="button" 
-              id="btn-lightbox-crop" 
-              onclick="switchLightboxMode('crop')" 
-              class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded text-xs font-medium flex items-center space-x-1.5 transition focus-ring"
-            >
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-              </svg>
-              <span>Zoom Wajah</span>
-            </button>
-            <button 
-              type="button" 
-              id="btn-lightbox-rotate" 
-              onclick="rotateLightboxImage()" 
-              title="Putar Foto 90° (jika foto diambil miring/vertikal)"
-              class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded text-xs font-medium flex items-center space-x-1.5 transition focus-ring"
-            >
-              <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span>Putar 90°</span>
-            </button>
+          <button type="button" onclick="rotateLightboxImage()" class="lb-btn" title="Putar 90 derajat">Putar 90°</button>
+          <div class="inline-flex items-center">
+            <button type="button" onclick="navigateLightbox(-1)" class="lb-btn" aria-label="Foto sebelumnya">←</button>
+            <button type="button" onclick="navigateLightbox(1)" class="lb-btn -ml-px" aria-label="Foto berikutnya">→</button>
           </div>
-        </div>
-
-        <button 
-          type="button"
-          onclick="closeLightbox()" 
-          aria-label="Tutup pratinjau foto (Escape)" 
-          class="w-8 h-8 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 text-xl font-bold rounded-lg focus-ring transition cursor-pointer"
-        >
-          &times;
-        </button>
-      </div>
-
-      <!-- Preview Image Canvas -->
-      <div class="relative p-2 flex items-center justify-center bg-black min-h-[320px] max-h-[75vh] overflow-hidden">
-        <img id="modal-image" src="" alt="Enlarged photo preview" class="max-h-[72vh] w-auto object-contain rounded transition duration-200" />
-      </div>
-
-      <!-- Bottom footer with info and actions -->
-      <div class="p-3 bg-slate-900 text-xs text-slate-300 flex justify-between items-center border-t border-slate-800">
-        <span id="modal-info" class="font-medium text-slate-200">Akurasi Kemiripan: 85%</span>
-        <div class="flex items-center space-x-3">
-          <span id="modal-guest-watermark-note" class="text-xs text-slate-300">Dokumentasi Wisatawan The Lodge Maribaya</span>
-          <a id="modal-download-link" href="#" target="_blank" class="operator-only-action hidden text-emerald-300 hover:text-white underline font-semibold focus-ring rounded">Buka Resolusi Asli (Petugas)</a>
+          <button type="button" onclick="closeLightbox()" class="lb-btn !bg-[#EEEFE5] hover:!bg-[#E0E8D0]" aria-label="Tutup lightbox">✕ Tutup</button>
         </div>
       </div>
 
+      <div class="flex-1 bg-[#EEEFE5] flex items-center justify-center p-4 sm:p-6 overflow-hidden min-h-[300px]">
+        <img id="modal-image" src="" alt="Pratinjau foto diperbesar" class="max-h-[68vh] w-auto object-contain border border-[#0F4D39] bg-[#F7F5ED] transition-transform duration-200 shadow-sm" />
+      </div>
+
+      <div class="px-4 py-3 border-t border-[#0F4D39] bg-[#F7F5ED] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="modal-info" class="inline-flex items-center bg-[#CFDF91] border border-[#0F4D39] text-[#0F4D39] px-2.5 py-1 font-extrabold tabular-nums">Akurasi Kemiripan: 85%</span>
+        <div class="flex items-center gap-3">
+          <span id="modal-guest-watermark-note" class="text-[#50685B] font-medium">Dokumentasi Wisatawan The Lodge Maribaya</span>
+          <a id="modal-download-link" href="#" target="_blank" class="operator-only-action hidden btn-nav primary !min-h-[34px] !py-1.5 !px-3 text-xs">
+            Buka Resolusi Penuh ↗
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Modal Panduan Izin Akses Kamera (Chrome / Edge HTTP) -->
-  <div 
-    id="modal-camera-guide" 
-    onclick="if(event.target === this) closeCameraGuideModal()" 
-    role="dialog" 
-    aria-modal="true" 
-    aria-labelledby="camera-guide-title"
-    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 select-none"
+  <!-- ======================================================== -->
+  <!-- MODAL: CAMERA PERMISSION GUIDE                           -->
+  <!-- ======================================================== -->
+  <div
+    id="modal-camera-guide"
+    class="hidden fixed inset-0 z-50 bg-[#082E22]/80 flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeCameraGuideModal()"
   >
-    <div class="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-      
-      <!-- Header -->
-      <div class="bg-lodge-900 p-5 text-white flex justify-between items-start border-b border-lodge-800">
-        <div class="space-y-1">
-          <div class="inline-flex items-center space-x-1.5 bg-white/10 px-2.5 py-0.5 rounded text-xs font-semibold text-emerald-200">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            <span>Izin Akses Kamera Jaringan Lokal (HTTP)</span>
-          </div>
-          <h3 id="camera-guide-title" class="text-base font-bold">Cara Mengaktifkan Kamera di Google Chrome / Edge</h3>
-        </div>
-        <button 
-          type="button"
-          onclick="closeCameraGuideModal()" 
-          aria-label="Tutup panduan kamera (Escape)" 
-          class="w-8 h-8 flex items-center justify-center text-lodge-200 hover:text-white hover:bg-lodge-800 text-xl font-bold rounded-lg focus-ring transition cursor-pointer"
-        >
-          &times;
-        </button>
+    <div class="w-full max-w-lg bg-[#F7F5ED] border-2 border-[#0F4D39] text-[#0F4D39] p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-[#0F4D39] pb-3">
+        <h2 class="text-lg font-extrabold m-0">Panduan Izin Kamera Browser</h2>
+        <button type="button" onclick="closeCameraGuideModal()" class="btn-nav !min-h-[34px] !px-2.5" aria-label="Tutup">✕</button>
       </div>
-
-      <!-- Body / Steps -->
-      <div class="p-6 space-y-4 text-xs text-slate-700 leading-relaxed">
-        <div class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl text-xs space-y-1">
-          <p class="font-bold text-amber-900">Catatan Izin Perangkat Webcam</p>
-          <p class="text-amber-800">
-            Browser modern (Chrome/Edge) membatasi akses webcam pada alamat IP jaringan lokal non-HTTPS. Agar kamera laptop dan webcam USB Plug & Play dapat digunakan, berikan izin satu kali pada komputer operator ini:
-          </p>
-        </div>
-
-        <div class="space-y-3">
-          <!-- Step 1 -->
-          <div class="flex items-start space-x-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="w-6 h-6 rounded-md bg-lodge-700 text-white font-bold flex items-center justify-center shrink-0 text-xs shadow-2xs">1</span>
-            <div class="flex-1 space-y-1.5">
-              <p class="font-semibold text-slate-900">Buka pengaturan Flags di tab baru browser:</p>
-              <div class="flex items-center space-x-2">
-                <input 
-                  type="text" 
-                  readonly 
-                  id="flag-url-input" 
-                  value="chrome://flags/#unsafely-treat-insecure-origin-as-secure" 
-                  class="flex-1 bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-mono select-all text-slate-900"
-                />
-                <button 
-                  type="button" 
-                  onclick="copyTextFromElement('flag-url-input', this)" 
-                  class="shrink-0 px-3 py-1.5 bg-lodge-700 hover:bg-lodge-800 text-white font-semibold rounded-lg text-xs transition focus-ring"
-                >
-                  Salin
-                </button>
-              </div>
-              <p class="text-xs text-slate-600">*(Jika memakai Microsoft Edge, buka: <code class="font-mono bg-slate-200/80 px-1 py-0.5 rounded text-slate-800">edge://flags/#unsafely-treat-insecure-origin-as-secure</code>)</p>
-            </div>
+      <div class="space-y-3 text-xs leading-relaxed text-[#50685B]">
+        <p class="text-[#0F4D39] font-semibold">Jika browser memblokir akses webcam pada alamat HTTP lokal, aktifkan flag berikut di Chrome:</p>
+        <div class="bg-[#EEEFE5] border border-[#0F4D39] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <code id="chrome-flags-url" class="text-[11px] font-mono text-[#0F4D39] break-all">chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>
+            <button type="button" onclick="copyTextFromElement('chrome-flags-url', this)" class="btn-nav !min-h-[30px] !py-1 !px-2 text-[11px] shrink-0">Salin</button>
           </div>
-
-          <!-- Step 2 -->
-          <div class="flex items-start space-x-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="w-6 h-6 rounded-md bg-lodge-700 text-white font-bold flex items-center justify-center shrink-0 text-xs shadow-2xs">2</span>
-            <div class="flex-1 space-y-1.5">
-              <p class="font-semibold text-slate-900">Aktifkan opsi & masukkan alamat IP server ini:</p>
-              <p class="text-slate-600">Ubah dropdown dari <strong>Disabled</strong> menjadi <strong>Enabled</strong>, lalu isi kotak teks dengan:</p>
-              <div class="flex items-center space-x-2">
-                <input 
-                  type="text" 
-                  readonly 
-                  id="server-url-input" 
-                  value="http://192.168.11.100:8000" 
-                  class="flex-1 bg-white border border-slate-300 px-2.5 py-1.5 rounded-lg text-xs font-mono select-all font-bold text-lodge-900"
-                />
-                <button 
-                  type="button" 
-                  onclick="copyTextFromElement('server-url-input', this)" 
-                  class="shrink-0 px-3 py-1.5 bg-lodge-700 hover:bg-lodge-800 text-white font-semibold rounded-lg text-xs transition focus-ring"
-                >
-                  Salin
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="flex items-start space-x-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <span class="w-6 h-6 rounded-md bg-lodge-700 text-white font-bold flex items-center justify-center shrink-0 text-xs shadow-2xs">3</span>
-            <div class="flex-1 space-y-1">
-              <p class="font-semibold text-slate-900">Klik tombol "Relaunch" di pojok kanan bawah Chrome</p>
-              <p class="text-slate-600">Browser akan memuat ulang. Buka kembali halaman ini, klik tombol <strong>"Buka Kamera"</strong> dan pilih <strong>"Allow"</strong>.</p>
-            </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#AAB7A4]">
+            <input type="text" id="server-url-input" readonly value="http://192.168.11.100:8000" class="field-input !min-h-[32px] text-[11px] font-mono" />
+            <button type="button" onclick="copyTextFromElement('server-url-input', this)" class="btn-nav !min-h-[30px] !py-1 !px-2 text-[11px] shrink-0">Salin URL</button>
           </div>
         </div>
+        <p>Aktifkan opsi menjadi <strong>Enabled</strong>, masukkan URL server di atas, lalu klik <strong>Relaunch</strong> pada Chrome.</p>
       </div>
-
-      <!-- Footer -->
-      <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeCameraGuideModal()" class="px-5 py-2 bg-lodge-800 hover:bg-lodge-900 text-white font-semibold rounded-lg text-xs transition focus-ring">
-          Tutup
-        </button>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeCameraGuideModal()" class="btn-nav primary">Mengerti</button>
       </div>
-
     </div>
   </div>
 
-  <!-- Modal Panduan Buka File Explorer & Setup 1-Klik -->
-  <div 
-    id="modal-explorer-guide" 
-    onclick="if(event.target === this) closeExplorerGuideModal()" 
-    role="dialog" 
-    aria-modal="true" 
-    aria-labelledby="explorer-guide-title"
-    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 select-none"
+  <!-- ======================================================== -->
+  <!-- MODAL: EXPLORER 1-CLICK SETUP GUIDE                      -->
+  <!-- ======================================================== -->
+  <div
+    id="modal-explorer-guide"
+    class="hidden fixed inset-0 z-50 bg-[#082E22]/80 flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeExplorerGuideModal()"
   >
-    <div class="relative max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-      
-      <!-- Header -->
-      <div class="px-6 py-5 bg-lodge-900 text-white flex items-center justify-between border-b border-lodge-800">
-        <div class="flex items-center space-x-3">
-          <div class="w-9 h-9 rounded-xl bg-lodge-800 border border-lodge-700/80 flex items-center justify-center text-emerald-300 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-            </svg>
-          </div>
-          <div>
-            <h3 id="explorer-guide-title" class="text-base font-bold text-white tracking-tight">Panduan Akses Folder Windows</h3>
-            <p class="text-xs text-lodge-300">Buka langsung berkas foto pengunjung di komputer counter</p>
-          </div>
-        </div>
-        <button 
-          type="button"
-          onclick="closeExplorerGuideModal()" 
-          aria-label="Tutup panduan explorer (Escape)" 
-          class="w-8 h-8 flex items-center justify-center text-lodge-300 hover:text-white hover:bg-lodge-800 text-xl font-medium rounded-lg focus-ring transition cursor-pointer"
-        >
-          &times;
-        </button>
+    <div class="w-full max-w-lg bg-[#F7F5ED] border-2 border-[#0F4D39] text-[#0F4D39] p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-[#0F4D39] pb-3">
+        <h2 class="text-lg font-extrabold m-0">Setup Buka File Explorer 1-Klik</h2>
+        <button type="button" onclick="closeExplorerGuideModal()" class="btn-nav !min-h-[34px] !px-2.5" aria-label="Tutup">✕</button>
       </div>
 
-      <!-- Body -->
-      <div class="p-6 space-y-5 text-xs text-slate-700 leading-relaxed max-h-[75vh] overflow-y-auto">
-        
-        <!-- Jalur Folder (Tersalin) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-semibold text-slate-800 flex items-center space-x-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>Jalur Folder (Tersalin Otomatis)</span>
-            </span>
-            <span class="text-slate-500 text-[11px]">Tersimpan di Clipboard</span>
-          </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <div class="flex-1 flex items-center justify-between bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 min-w-0">
-              <div 
-                id="modal-guide-path" 
-                class="flex-1 font-mono text-xs text-slate-500 truncate tracking-widest font-semibold select-none mr-2"
-                title="Jalur folder foto"
-              >
-                ••••••••••••••••••••••••••••••••
-              </div>
-              <button 
-                type="button" 
-                onclick="toggleModalGuidePathVisibility()" 
-                id="btn-modal-toggle-guide-path"
-                class="shrink-0 inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-medium transition cursor-pointer focus-ring shadow-2xs"
-                title="Klik untuk melihat atau menyembunyikan alamat link folder"
-              >
-                <svg id="modal-guide-eye-show" class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="space-y-3 text-xs leading-relaxed text-[#50685B]">
+        <p class="text-[#0F4D39]">Unduh dan jalankan file registrasi Windows berikut sekali saja agar tombol <strong>Buka Explorer</strong> langsung membuka folder Samba:</p>
+
+        <a href="/api/setup-explorer-protocol" class="btn-nav primary w-full justify-center">
+          Unduh Aktivator Protokol Windows (.bat)
+        </a>
+
+        <div class="bg-[#EEEFE5] border border-[#0F4D39] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#0F4D39]">Jalur Folder Saat Ini</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleModalGuidePathVisibility()" class="btn-nav !min-h-[30px] !py-1 !px-2 text-[11px]">
+                <svg id="modal-guide-eye-show" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
-                <svg id="modal-guide-eye-hide" class="w-3.5 h-3.5 text-slate-600 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+                <svg id="modal-guide-eye-hide" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18" />
                 </svg>
                 <span id="modal-guide-toggle-label">Lihat Link</span>
               </button>
+              <button type="button" onclick="copyModalGuidePath(this)" class="btn-nav accent !min-h-[30px] !py-1 !px-2 text-[11px]">
+                <span id="modal-copy-btn-text">Salin Ulang</span>
+              </button>
             </div>
-            <button 
-              type="button" 
-              onclick="copyModalGuidePath(this)" 
-              id="btn-modal-copy-path"
-              class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 border border-slate-300 font-semibold rounded-lg text-xs transition shrink-0 focus-ring cursor-pointer flex items-center justify-center space-x-1"
-              title="Salin ulang ke Clipboard"
-            >
-              <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-              </svg>
-              <span id="modal-copy-btn-text">Salin Ulang</span>
-            </button>
+          </div>
+          <div id="modal-guide-path" class="bg-[#F7F5ED] border border-[#AAB7A4] px-2.5 py-1.5 font-mono text-[11px] text-[#0F4D39] break-all">
+            \\192.168.11.100\HasilFoto\...
           </div>
         </div>
-
-        <!-- Metode Cepat Keyboard -->
-        <div class="pt-4 border-t border-slate-100 space-y-3">
-          <div>
-            <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Metode Cepat Keyboard Windows</h4>
-            <p class="text-slate-600 text-xs mt-0.5">Jalur folder sudah tersalin di clipboard komputer. Cukup ikuti 3 langkah praktis ini:</p>
-          </div>
-          
-          <div class="space-y-2">
-            <!-- Langkah 1 -->
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center space-x-2.5">
-                <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center text-xs shrink-0">1</span>
-                <span class="text-slate-700 text-xs font-medium">Buka jendela dialog Run</span>
-              </div>
-              <div class="flex items-center space-x-1 shrink-0">
-                <kbd class="px-2.5 py-1 bg-white border border-slate-300 rounded-md shadow-2xs font-mono font-bold text-slate-900 text-xs">Win</kbd>
-                <span class="text-slate-400 font-bold px-0.5">+</span>
-                <kbd class="px-2.5 py-1 bg-white border border-slate-300 rounded-md shadow-2xs font-mono font-bold text-slate-900 text-xs">R</kbd>
-              </div>
-            </div>
-
-            <!-- Langkah 2 -->
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center space-x-2.5">
-                <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center text-xs shrink-0">2</span>
-                <span class="text-slate-700 text-xs font-medium">Tempel jalur folder yang tersalin</span>
-              </div>
-              <div class="flex items-center space-x-1 shrink-0">
-                <kbd class="px-2.5 py-1 bg-white border border-slate-300 rounded-md shadow-2xs font-mono font-bold text-slate-900 text-xs">Ctrl</kbd>
-                <span class="text-slate-400 font-bold px-0.5">+</span>
-                <kbd class="px-2.5 py-1 bg-white border border-slate-300 rounded-md shadow-2xs font-mono font-bold text-slate-900 text-xs">V</kbd>
-              </div>
-            </div>
-
-            <!-- Langkah 3 -->
-            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center space-x-2.5">
-                <span class="w-5 h-5 rounded-md bg-lodge-100 text-lodge-800 font-bold flex items-center justify-center text-xs shrink-0">3</span>
-                <span class="text-slate-700 text-xs font-medium">Buka folder langsung di File Explorer</span>
-              </div>
-              <div class="flex items-center shrink-0">
-                <kbd class="px-3.5 py-1 bg-lodge-700 border border-lodge-800 text-white rounded-md shadow-2xs font-mono font-bold text-xs">Enter</kbd>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Setup 1-Klik Otomatis -->
-        <div class="pt-4 border-t border-slate-100 space-y-2.5">
-          <div>
-            <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Opsi: Buka Otomatis 1-Klik</h4>
-            <p class="text-slate-600 text-xs mt-0.5 leading-relaxed">
-              Agar tombol <strong>"Buka di File Explorer"</strong> langsung membuka folder tanpa dialog Run, pasang konfigurasi berikut satu kali di komputer counter:
-            </p>
-          </div>
-          
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-0.5">
-            <a 
-              href="/api/setup-explorer-protocol" 
-              class="inline-flex items-center justify-center space-x-2 px-4 py-2 bg-lodge-700 hover:bg-lodge-800 active:bg-lodge-900 text-white font-semibold rounded-lg text-xs transition shadow-2xs focus-ring shrink-0"
-            >
-              <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>Pasang Konfigurasi 1-Klik (.reg)</span>
-            </a>
-            <span class="text-slate-500 text-[11px] leading-snug">Unduh & jalankan berkas registri ini satu kali (pilih <em>Yes</em> saat konfirmasi Windows).</span>
-          </div>
-        </div>
-
       </div>
 
-      <!-- Footer -->
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeExplorerGuideModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-800 font-semibold rounded-lg text-xs transition focus-ring cursor-pointer">
-          Tutup
-        </button>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeExplorerGuideModal()" class="btn-nav">Tutup</button>
       </div>
-
     </div>
   </div>
 
-  <!-- Modal PIN Akses Petugas / Operator Authentication -->
-  <div 
-    id="modal-operator-pin" 
-    onclick="if(event.target === this) closeOperatorPinModal()" 
-    role="dialog" 
-    aria-modal="true" 
-    aria-labelledby="operator-pin-title"
-    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 select-none"
+  <!-- ======================================================== -->
+  <!-- MODAL: OPERATOR PIN (THE LODGE PHOTOBOOTH)               -->
+  <!-- ======================================================== -->
+  <div
+    id="modal-operator-pin"
+    class="hidden fixed inset-0 z-50 bg-[#0F4D39]/70 backdrop-blur-[2px] flex items-center justify-center p-4"
+    onclick="if(event.target === this) closeOperatorPinModal()"
   >
-    <div class="relative max-w-sm w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
-      
-      <!-- Header -->
-      <div class="bg-lodge-900 p-5 text-white flex justify-between items-start border-b border-lodge-800">
-        <div class="flex items-center space-x-2.5">
-          <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-emerald-200">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <div>
-            <h3 id="operator-pin-title" class="text-sm font-bold leading-tight">Autentikasi Petugas</h3>
-            <p class="text-xs text-lodge-200 mt-0.5">Akses Khusus Staf & Operasional</p>
-          </div>
-        </div>
-        <button 
-          type="button" 
-          onclick="closeOperatorPinModal()" 
-          aria-label="Tutup autentikasi petugas (Escape)" 
-          class="w-8 h-8 flex items-center justify-center text-lodge-200 hover:text-white hover:bg-lodge-800 text-xl font-bold rounded-lg focus-ring transition cursor-pointer"
-        >
-          &times;
-        </button>
-      </div>
-
-      <!-- Body / Form -->
-      <form id="form-operator-pin" onsubmit="submitOperatorPin(event)" class="p-5 space-y-4">
-        <div class="space-y-1.5">
-          <label for="operator-pin-input" class="block text-xs font-semibold text-slate-800">
-            Masukkan PIN Keamanan Petugas
-          </label>
-          <div class="relative">
-            <input 
-              type="password" 
-              id="operator-pin-input" 
-              autocomplete="current-password"
-              inputmode="numeric" 
-              maxlength="12"
-              placeholder="••••" 
-              class="w-full text-center tracking-widest text-lg font-bold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900 focus-ring"
+    <div class="w-full max-w-md bg-[#F7F5ED] border-2 border-[#0F4D39] text-[#0F4D39] shadow-2xl">
+      <form onsubmit="submitOperatorPin(event)">
+        <div class="p-5 space-y-3">
+          <div class="bg-[#EEEFE5] border border-[#AAB7A4] p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <label for="operator-pin-input" class="text-[#0F4D39] tracking-wide uppercase">Kode PIN Petugas</label>
+              <span class="bg-[#CFDF91] border border-[#0F4D39] text-[#0F4D39] text-[10px] font-extrabold px-1.5 py-0.5">COUNTER</span>
+            </div>
+            <input
+              type="password"
+              id="operator-pin-input"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="••••"
+              class="field-input !min-h-[46px] text-center font-mono text-xl tracking-[0.5em] font-bold"
               required
             />
           </div>
+
+          <div id="pin-error-alert" class="hidden bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] text-xs px-3 py-2 font-bold">
+            PIN salah. Silakan coba kembali.
+          </div>
         </div>
 
-        <div id="pin-error-alert" class="hidden bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-xs text-rose-800 text-center font-medium">
-          PIN salah. Silakan coba lagi atau hubungi administrator.
-        </div>
-
-        <div class="pt-2 flex items-center space-x-2">
-          <button 
-            type="button" 
-            onclick="closeOperatorPinModal()" 
-            class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition"
-          >
-            Batal
-          </button>
-          <button 
-            type="submit" 
-            id="btn-submit-pin"
-            class="flex-1 py-2.5 bg-lodge-700 hover:bg-lodge-800 text-white font-semibold rounded-xl text-xs transition shadow-sm"
-          >
-            Buka Akses
+        <div class="px-5 py-3.5 border-t border-[#0F4D39] bg-[#EEEFE5] flex items-center gap-2">
+          <button type="button" onclick="closeOperatorPinModal()" class="btn-nav !min-h-[42px] px-4">Batal</button>
+          <button type="submit" class="primary flex-1 min-h-[42px] px-4 text-xs font-bold flex items-center justify-between">
+            <span>Masuk Mode Petugas</span>
+            <svg class="icon"><use href="#ico-arrow"/></svg>
           </button>
         </div>
       </form>
-
     </div>
   </div>
 
-  <!-- Operational JavaScript -->
   <script>
     let currentSelectedFiles = [];
     let currentCustomerId = null;
@@ -1765,11 +1897,11 @@
 
       if (badge) {
         if (isFilled) {
-          badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 transition-colors';
-          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Terisi ✓';
+          badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 bg-[#CFDF91] text-[#0F4D39] border border-[#0F4D39] transition-colors';
+          badge.innerHTML = '<span>✓ Terisi</span>';
         } else {
-          badge.className = 'inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 transition-colors';
-          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Wajib Diisi';
+          badge.className = 'required';
+          badge.innerHTML = '* Wajib diisi';
         }
       }
 
@@ -1777,7 +1909,7 @@
         if (alertBox) alertBox.classList.add('hidden');
         if (reminder) reminder.classList.add('hidden');
         if (wrapper) {
-          wrapper.classList.remove('ring-2', 'ring-rose-400', 'border-rose-300', 'bg-rose-50/30');
+          wrapper.classList.remove('visitor-error');
         }
       } else if (currentSelectedFiles.length > 0) {
         if (reminder) reminder.classList.remove('hidden');
@@ -1798,7 +1930,7 @@
         reminder.classList.remove('hidden');
       }
       if (wrapper) {
-        wrapper.classList.add('ring-2', 'ring-rose-400', 'border-rose-300', 'bg-rose-50/30');
+        wrapper.classList.add('visitor-error');
         wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
@@ -1926,11 +2058,11 @@
       if (!data || !data.success || !data.guests || data.guests.length === 0) {
         const msg = data?.error || 'Tidak ada data tamu ditemukan';
         const emptyDiv = document.createElement('div');
-        emptyDiv.className = 'p-3 text-xs text-slate-500 text-center space-y-1.5';
+        emptyDiv.className = 'p-3 text-xs text-[#50685B] text-center space-y-1.5 bg-[#F7F5ED]';
         const escapedQuery = query.replace(/'/g, "\\'");
         emptyDiv.innerHTML = `
-          <div class="font-medium text-slate-700">${msg}</div>
-          <button type="button" onclick="selectManualGuestFallback('${escapedQuery}')" class="text-lodge-700 hover:text-lodge-900 font-semibold underline block mx-auto text-xs">
+          <div class="font-semibold text-[#0F4D39]">${msg}</div>
+          <button type="button" onclick="selectManualGuestFallback('${escapedQuery}')" class="link block mx-auto text-xs">
             Gunakan nama "${query}" secara manual
           </button>
         `;
@@ -1941,26 +2073,26 @@
       data.guests.forEach(guest => {
         const item = document.createElement('div');
         item.setAttribute('data-guest-item', 'true');
-        item.className = 'px-3.5 py-2.5 hover:bg-lodge-50 cursor-pointer transition flex items-center justify-between text-xs group';
+        item.className = 'px-3 py-2.5 bg-[#F7F5ED] hover:bg-[#E2EBC2] cursor-pointer transition flex items-center justify-between text-xs border-b border-[#AAB7A4] last:border-b-0 group';
         
         const badgeToday = guest.is_today 
-          ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-semibold px-1.5 py-0.5 rounded border border-emerald-300">Hari ini ${guest.time_str || ''}</span>`
-          : `<span class="bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded">${new Date(guest.submitted_at).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})}</span>`;
+          ? `<span class="bg-[#CFDF91] text-[#0F4D39] text-[10px] font-bold px-1.5 py-0.5 border border-[#0F4D39]">Hari ini ${guest.time_str || ''}</span>`
+          : `<span class="bg-[#EEEFE5] text-[#50685B] text-[10px] px-1.5 py-0.5 border border-[#AAB7A4]">${new Date(guest.submitted_at).toLocaleDateString('id-ID', {day: 'numeric', month: 'short'})}</span>`;
 
         item.innerHTML = `
           <div class="min-w-0 flex-1">
             <div class="flex items-center space-x-2">
-              <span class="font-bold text-slate-900 group-hover:text-lodge-900 truncate">${guest.name}</span>
+              <span class="font-bold text-[#0F4D39] truncate">${guest.name}</span>
               ${badgeToday}
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5 flex items-center space-x-1.5 truncate">
+            <div class="text-[11px] text-[#50685B] mt-0.5 flex items-center space-x-1.5 truncate">
               <span>${guest.masked_phone || 'Tanpa No HP'}</span>
               ${guest.city ? `<span>&bull;</span><span>${guest.city}</span>` : ''}
               <span>&bull;</span>
-              <span class="font-mono text-lodge-800 font-medium">${guest.clean_name}_${guest.phone_suffix}</span>
+              <span class="font-mono text-[#0F4D39] font-semibold">${guest.clean_name}_${guest.phone_suffix}</span>
             </div>
           </div>
-          <div class="pl-2 text-lodge-600 font-semibold group-hover:translate-x-0.5 transition shrink-0">
+          <div class="pl-2 text-[#0F4D39] font-bold group-hover:translate-x-0.5 transition shrink-0">
             Pilih &rarr;
           </div>
         `;
@@ -2119,8 +2251,8 @@
         document.getElementById('drop-zone').classList.add('hidden');
         document.getElementById('camera-panel').classList.remove('hidden');
         
-        if (btnUpload) btnUpload.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-300 transition focus-ring";
-        if (btnCamera) btnCamera.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-lodge-700 text-white border border-lodge-700 shadow-2xs transition flex items-center space-x-1 focus-ring";
+        if (btnUpload) btnUpload.className = "tab-btn";
+        if (btnCamera) btnCamera.className = "tab-btn active";
         
         setCameraScanMode(scanMode);
         await startCamera(currentSelectedDeviceId);
@@ -2128,8 +2260,8 @@
         closeCamera();
         document.getElementById('drop-zone').classList.remove('hidden');
         document.getElementById('camera-panel').classList.add('hidden');
-        if (btnUpload) btnUpload.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-lodge-700 text-white border border-lodge-700 shadow-2xs transition focus-ring";
-        if (btnCamera) btnCamera.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-300 transition flex items-center space-x-1 focus-ring";
+        if (btnUpload) btnUpload.className = "tab-btn active";
+        if (btnCamera) btnCamera.className = "tab-btn";
       }
     }
 
@@ -2143,26 +2275,26 @@
       const btnCaptureText = document.getElementById('btn-capture-text');
 
       if (mode === 'group') {
-        if (btnSingle) btnSingle.className = "px-2.5 py-1 rounded-md font-medium text-slate-400 hover:text-white transition flex items-center space-x-1 focus-ring cursor-pointer";
-        if (btnGroup) btnGroup.className = "px-2.5 py-1 rounded-md font-semibold bg-emerald-700 text-white shadow-2xs transition flex items-center space-x-1 focus-ring cursor-pointer";
+        if (btnSingle) btnSingle.className = "cam-mode-btn";
+        if (btnGroup) btnGroup.className = "cam-mode-btn active";
         
         if (guideSingle) guideSingle.classList.add('hidden');
         if (guideGroup) guideGroup.classList.remove('hidden');
         
         if (btnCapture) {
-          btnCapture.className = "flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-md hover:shadow-emerald-600/20 active:scale-[0.98] focus-ring cursor-pointer";
+          btnCapture.className = "primary flex-1 min-h-[44px] text-xs font-bold flex items-center justify-center gap-2";
         }
         if (btnCaptureText) btnCaptureText.textContent = "Ambil Foto Rombongan";
         showCameraToast("Mode Rombongan: Posisikan semua anggota dalam area hijau");
       } else {
-        if (btnSingle) btnSingle.className = "px-2.5 py-1 rounded-md font-semibold bg-lodge-700 text-white shadow-2xs transition flex items-center space-x-1 focus-ring cursor-pointer";
-        if (btnGroup) btnGroup.className = "px-2.5 py-1 rounded-md font-medium text-slate-400 hover:text-white transition flex items-center space-x-1 focus-ring cursor-pointer";
+        if (btnSingle) btnSingle.className = "cam-mode-btn active";
+        if (btnGroup) btnGroup.className = "cam-mode-btn";
         
         if (guideSingle) guideSingle.classList.remove('hidden');
         if (guideGroup) guideGroup.classList.add('hidden');
         
         if (btnCapture) {
-          btnCapture.className = "flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow-md hover:shadow-emerald-600/20 active:scale-[0.98] focus-ring cursor-pointer";
+          btnCapture.className = "primary flex-1 min-h-[44px] text-xs font-bold flex items-center justify-center gap-2";
         }
         if (btnCaptureText) btnCaptureText.textContent = "Ambil Foto Tamu";
         showCameraToast("Posisikan wajah tamu di dalam oval");
@@ -2714,9 +2846,9 @@
         const btn = document.getElementById(t.id);
         if (!btn) return;
         if (t.type === activeType) {
-          btn.className = "px-2.5 py-1 rounded-md font-semibold bg-white text-slate-900 shadow-2xs transition";
+          btn.className = "group-tab active";
         } else {
-          btn.className = "px-2.5 py-1 rounded-md font-medium text-slate-600 hover:text-slate-900 transition";
+          btn.className = "group-tab";
         }
       });
     }
@@ -2739,9 +2871,9 @@
           subMsg = "Semua foto yang ditemukan memuat anggota rombongan secara bersamaan.";
         }
         grid.innerHTML = `
-          <div class="col-span-full bg-amber-50 border border-amber-200 rounded-xl p-8 text-center text-amber-900">
-            <p class="font-semibold text-sm">${emptyMsg}</p>
-            <p class="text-xs text-amber-800 mt-1">${subMsg}</p>
+          <div class="col-span-full bg-[#EEEFE5] border border-[#0F4D39] p-8 text-center text-[#0F4D39]">
+            <p class="font-bold text-sm">${emptyMsg}</p>
+            <p class="text-xs text-[#50685B] mt-1">${subMsg}</p>
           </div>
         `;
         return;
@@ -2752,110 +2884,68 @@
         const photoNum = index + 1;
         const photoTag = 'Foto #' + (photoNum < 10 ? '0' + photoNum : photoNum);
         const card = document.createElement('div');
-        card.className = "bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow transition flex flex-col group";
+        card.className = "tile flex flex-col group";
 
         const memberCount = item.matched_member_count || 1;
         const isTogether = memberCount >= 2;
 
         card.innerHTML = `
-          <div class="relative bg-slate-800 aspect-video overflow-hidden cursor-pointer group/img" onclick="openLightbox(${index}, false)">
-            <!-- Loading Skeleton Shimmer (prevents black screen) -->
-            <div id="loader-box-${index}" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-800 text-slate-400 pointer-events-none transition-opacity duration-300">
-              <svg class="w-8 h-8 text-slate-600 animate-pulse mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <span class="text-[10px] font-medium text-slate-400 tracking-wide">Memuat foto...</span>
+          <div class="relative bg-[#1A352C] aspect-[4/3] overflow-hidden cursor-pointer group/img border-b border-[#0F4D39]" onclick="openLightbox(${index}, false)" title="Klik untuk memperbesar foto">
+            <!-- Loading Skeleton Shimmer -->
+            <div id="loader-box-${index}" class="absolute inset-0 flex flex-col items-center justify-center bg-[#1A352C] text-[#CFDF91] pointer-events-none transition-opacity duration-300">
+              <span class="text-[10px] font-medium tracking-wide">Memuat foto...</span>
             </div>
 
-            <!-- Preview Image with smooth fade-in and browser prioritization -->
+            <!-- Clean Unobstructed Preview Image -->
             <img 
               src="${item.preview_url}" 
               alt="${photoTag}" 
-              class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300 opacity-0"
+              class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 opacity-0"
               loading="${index < 6 ? 'eager' : 'lazy'}"
               fetchpriority="${index < 4 ? 'high' : 'auto'}"
               onload="this.classList.remove('opacity-0'); document.getElementById('loader-box-${index}')?.remove();"
               onerror="document.getElementById('loader-box-${index}')?.remove();"
             />
-            
-            <!-- Match score & Together badge -->
-            <div class="absolute top-2 right-2 flex flex-col items-end gap-1 z-10">
-              <div class="bg-emerald-800 text-white font-semibold text-xs px-2.5 py-0.5 rounded shadow-xs flex items-center space-x-1">
-                <span>${matchPercent}% Cocok</span>
-              </div>
-              ${isTogether ? `
-                <div class="bg-lodge-800 text-white font-bold text-xs px-2 py-0.5 rounded shadow-xs flex items-center space-x-1 border border-lodge-600/80">
-                  <span>👨‍👩‍👧 ${memberCount} Anggota Bersama</span>
-                </div>
-              ` : ''}
-            </div>
 
-            <!-- Zoom Face Mini-Avatar Inset (Auto-Crop Close-Up) -->
-            ${item.crop_url ? `
-              <div 
-                class="absolute top-2 left-2 flex items-center space-x-1.5 bg-slate-900/95 hover:bg-black p-1 rounded-lg border border-slate-700 shadow-md cursor-pointer transition hover:scale-105 z-10"
-                onclick="event.stopPropagation(); openLightbox(${index}, true)"
-                title="Klik untuk melihat Zoom close-up wajah tamu"
-              >
-                <img src="${item.crop_url}" alt="Zoom Wajah Tamu" class="w-9 h-9 rounded object-cover border border-slate-600 bg-slate-800" loading="${index < 6 ? 'eager' : 'lazy'}" />
-                <div class="pr-1.5 hidden sm:block">
-                  <span class="block text-xs font-bold text-emerald-300 uppercase leading-tight">Zoom Wajah</span>
-                  <span class="block text-xs text-slate-300">Close-Up</span>
-                </div>
-              </div>
-            ` : ''}
-
-            <!-- Guest-friendly Photo Tag & Operator Filename -->
-            <div class="absolute bottom-2 left-2 bg-slate-950/95 text-white text-xs px-2.5 py-1 rounded-md font-semibold flex items-center space-x-2 shadow-xs z-10">
-              <span class="text-emerald-300 font-bold">${photoTag}</span>
-              <span class="operator-only-inline text-slate-300 font-mono text-xs hidden">${item.file_name}</span>
+            <!-- Single Minimal Match Score Chip -->
+            <div class="absolute top-2 right-2 bg-[#CFDF91] text-[#0F4D39] border border-[#0F4D39] font-extrabold text-[11px] px-1.5 py-0.5 tabular-nums z-10">
+              ${matchPercent}%
             </div>
           </div>
 
-          <div class="p-3 flex justify-between items-center text-xs bg-slate-50 border-t border-slate-100 gap-1.5">
-            <span class="text-slate-800 font-medium truncate max-w-[48%] flex items-center space-x-1.5" title="${isTogether ? memberCount + ' anggota rombongan cocok di foto ini' : (item.num_faces > 1 ? item.num_faces + ' orang terdeteksi' : '1 orang terdeteksi')}">
-              ${isTogether ? `
-                <span class="inline-flex items-center text-lodge-800 font-bold bg-lodge-100 px-1.5 py-0.5 rounded text-xs border border-lodge-200">
-                  👨‍👩‍👧 ${memberCount} Anggota Cocok
-                </span>
-              ` : `
-                <svg class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span>${item.num_faces > 1 ? `${item.num_faces} orang` : '1 orang'}</span>
-              `}
-            </span>
-            <div class="flex items-center space-x-1.5 shrink-0">
+          <div class="tile-meta">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <strong class="text-xs font-extrabold text-[#0F4D39] truncate">${photoTag}</strong>
+                ${isTogether ? `<span class="text-[10px] font-bold text-[#0F4D39] bg-[#EEEFE5] border border-[#AAB7A4] px-1.5 py-0.2 shrink-0">${memberCount} orang</span>` : ''}
+              </div>
+              <span class="operator-only-inline hidden block text-[10px] text-[#50685B] font-mono truncate mt-0.5" title="${item.file_name}">${item.file_name}</span>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
               ${item.crop_url ? `
                 <button 
                   type="button" 
                   onclick="openLightbox(${index}, true)"
-                  class="px-2.5 py-1 bg-lodge-50 hover:bg-lodge-100 text-lodge-800 border border-lodge-200 rounded font-semibold text-xs flex items-center space-x-1 transition focus-ring"
-                  title="Zoom close-up wajah tamu yang terdeteksi"
+                  class="tile-icon-btn"
+                  title="Zoom close-up wajah tamu"
+                  aria-label="Zoom wajah ${photoTag}"
                 >
-                  <svg class="w-3.5 h-3.5 text-lodge-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                   </svg>
-                  <span>Zoom</span>
                 </button>
               ` : ''}
               <button 
                 type="button" 
                 onclick="openPhotoInExplorer('${item.file_name}', '${item.samba_file_path || ''}')"
-                class="operator-only-action hidden px-2 py-1 bg-white hover:bg-lodge-50 text-lodge-800 hover:text-lodge-900 border border-slate-300 rounded font-semibold text-xs items-center space-x-1 transition focus-ring"
-                title="Buka file foto ini di File Explorer (Petugas)"
+                class="operator-only-action hidden tile-icon-btn"
+                title="Buka file di Explorer"
+                aria-label="Buka file ${item.file_name}"
               >
-                <svg class="w-3.5 h-3.5 text-lodge-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
                 </svg>
-                <span>Buka File</span>
-              </button>
-              <button 
-                type="button" 
-                onclick="openLightbox(${index}, false)"
-                class="px-2 py-1 text-lodge-700 hover:text-lodge-900 font-semibold text-xs hover:underline focus-ring rounded"
-              >
-                Perbesar
               </button>
             </div>
           </div>
@@ -3145,11 +3235,11 @@
       const btnCrop = document.getElementById('btn-lightbox-crop');
       if (btnFull && btnCrop) {
         if (isLightboxInCropMode) {
-          btnCrop.className = "px-3 py-1 bg-lodge-700 text-white rounded text-xs font-semibold shadow-xs flex items-center space-x-1.5 transition focus-ring";
-          btnFull.className = "px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-medium flex items-center space-x-1.5 transition focus-ring";
+          btnCrop.className = "lb-btn -ml-px active";
+          btnFull.className = "lb-btn";
         } else {
-          btnFull.className = "px-3 py-1 bg-lodge-700 text-white rounded text-xs font-semibold shadow-xs flex items-center space-x-1.5 transition focus-ring";
-          btnCrop.className = "px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-xs font-medium flex items-center space-x-1.5 transition focus-ring";
+          btnFull.className = "lb-btn active";
+          btnCrop.className = "lb-btn -ml-px";
         }
         btnCrop.style.display = currentLightboxCropUrl ? 'inline-flex' : 'none';
       }
@@ -3409,7 +3499,7 @@
         if (sambaBox) sambaBox.classList.remove('hidden');
         if (headerControls) headerControls.classList.remove('hidden');
         if (toggleBtn) {
-          toggleBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold transition focus-ring min-h-[36px] shadow-xs";
+          toggleBtn.className = "btn-nav accent";
         }
         if (toggleIcon) toggleIcon.textContent = "";
         if (toggleText) toggleText.textContent = "Mode Petugas";
@@ -3420,7 +3510,7 @@
         if (sambaBox) sambaBox.classList.add('hidden');
         if (headerControls) headerControls.classList.remove('hidden');
         if (toggleBtn) {
-          toggleBtn.className = "flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-white/20 hover:border-white/40 text-xs font-semibold transition focus-ring min-h-[36px] bg-white/10 hover:bg-white/15 text-emerald-100 shadow-2xs";
+          toggleBtn.className = "btn-nav";
         }
         if (toggleIcon) toggleIcon.textContent = "";
         if (toggleText) toggleText.textContent = "Mode Petugas";
@@ -3621,10 +3711,10 @@
             elPhotos.textContent = `${totalIndexed} / ${totalDisk} foto`;
           }
           if (elDot) {
-            elDot.className = "w-2 h-2 rounded-full bg-amber-400 ring-2 ring-amber-400/20 animate-pulse shrink-0 transition-colors";
+            elDot.className = "dot bg-[#B47B37] animate-pulse";
           }
           if (elBadge) {
-            elBadge.className = "inline-flex items-center gap-1 font-medium text-amber-300";
+            elBadge.className = "inline-flex items-center gap-1 font-bold text-[#7A4407]";
           }
           if (spinner) spinner.classList.remove('hidden');
           if (check) check.classList.add('hidden');
@@ -3647,10 +3737,10 @@
 
           if (elPhotos) elPhotos.textContent = `${totalIndexed} foto`;
           if (elDot) {
-            elDot.className = "w-2 h-2 rounded-full bg-amber-400 ring-2 ring-amber-400/20 animate-pulse shrink-0 transition-colors";
+            elDot.className = "dot bg-[#B47B37] animate-pulse";
           }
           if (elBadge) {
-            elBadge.className = "inline-flex items-center gap-1 font-medium text-amber-300";
+            elBadge.className = "inline-flex items-center gap-1 font-bold text-[#7A4407]";
           }
           if (spinner) spinner.classList.remove('hidden');
           if (check) check.classList.add('hidden');
@@ -3664,10 +3754,10 @@
           // Seluruh foto sudah selesai terindeks (Terupdate)
           if (elPhotos) elPhotos.textContent = `${totalIndexed} foto`;
           if (elDot) {
-            elDot.className = "w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-emerald-400/20 shrink-0 transition-colors";
+            elDot.className = "dot";
           }
           if (elBadge) {
-            elBadge.className = "inline-flex items-center gap-1 font-medium text-emerald-400";
+            elBadge.className = "inline-flex items-center gap-1 font-semibold text-[#0F4D39]";
           }
           if (spinner) spinner.classList.add('hidden');
           if (check) check.classList.remove('hidden');
