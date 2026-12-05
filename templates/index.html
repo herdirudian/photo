@@ -895,66 +895,119 @@
   </svg>
 
   <!-- ======================================================== -->
-  <!-- KIOSK ACCESS GATE LOCK SCREEN (PIN PROTECTION)           -->
+  <!-- KIOSK ACCESS GATE LOCK SCREEN (THE LODGE MARIBAYA)       -->
   <!-- ======================================================== -->
   <div
     id="kiosk-lock-screen"
-    class="{% if not require_pin_to_access %}hidden {% endif %}fixed inset-0 z-[100] bg-[#0F4D39] flex flex-col items-center justify-center p-4 transition-opacity duration-300"
+    class="{% if not require_pin_to_access %}hidden {% endif %}fixed inset-0 z-[100] bg-[#EBE9DD] flex items-center justify-center p-4 sm:p-6 transition-opacity duration-300 overflow-y-auto"
   >
-    <div class="w-full max-w-md bg-[#F7F5ED] border-2 border-[#CFDF91] p-7 sm:p-8 text-[#0F4D39] text-center space-y-5">
-      <div class="flex flex-col items-center space-y-3">
-        <div class="logo-mark" role="img" aria-label="The Lodge Maribaya"></div>
-        <div>
-          <p class="text-[10px] font-bold tracking-[1.5px] text-[#50685B] uppercase">THE LODGE PHOTOBOOTH</p>
-          <h1 class="text-2xl font-extrabold tracking-tight text-[#0F4D39] mt-1">Layar Terkunci.</h1>
-          <p class="text-xs text-[#50685B] mt-1">Masukkan PIN akses loket untuk membuka workspace pencarian foto.</p>
+    <!-- Matching Organic Mountain Background Motifs -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <img src="/static/img/motifs/topographic-island.svg" alt="" class="absolute -top-6 -right-8 w-64 opacity-[0.13] -rotate-6" />
+      <img src="/static/img/motifs/sunrise.svg" alt="" class="absolute top-8 -left-10 w-56 opacity-[0.09]" />
+      <img src="/static/img/motifs/corner-mountains.svg" alt="" class="absolute -bottom-4 -left-6 w-80 opacity-[0.11]" />
+      <img src="/static/img/motifs/rolling-hills.svg" alt="" class="absolute -bottom-3 -right-6 w-96 opacity-[0.11]" />
+    </div>
+
+    <!-- 2-Column Editorial Split Lock Card -->
+    <div class="relative z-10 w-full max-w-[820px] bg-[#F7F5ED] border-2 border-[#0F4D39] text-[#0F4D39] grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] shadow-2xl overflow-hidden">
+      <!-- Left Editorial Visual Panel (The Lodge Maribaya Story) -->
+      <div class="hidden md:flex relative flex-col justify-between p-7 bg-[#0F4D39] text-[#F7F5ED] overflow-hidden min-h-[500px]">
+        <img
+          src="/static/img/hammock.webp"
+          alt="The Lodge Maribaya"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#082E22]/90 via-[#0F4D39]/35 to-[#082E22]/55"></div>
+
+        <!-- Top Brand Logo & Tilted Stamp -->
+        <div class="relative z-10 flex items-start justify-between">
+          <div
+            class="w-[68px] h-[58px] bg-[#F7F5ED]"
+            style="-webkit-mask: url('/static/img/lodge-logo-mask.png') left center / contain no-repeat; mask: url('/static/img/lodge-logo-mask.png') left center / contain no-repeat;"
+            role="img"
+            aria-label="The Lodge Maribaya"
+          ></div>
+          <div class="stamp !static !w-[74px] !h-[74px] !text-[9px]" aria-hidden="true">
+            <b>✳</b>KEEP THE<br>GOOD DAYS.
+          </div>
+        </div>
+
+        <!-- Bottom Editorial Tagline -->
+        <div class="relative z-10 space-y-3">
+          <div class="text-[10px] font-bold tracking-[1.6px] uppercase text-[#CFDF91]">YOUR MEMORIES, ON REPLAY.</div>
+          <div class="text-[40px] leading-[1.02] font-extrabold tracking-tight text-[#F7F5ED]">
+            Find your<br>
+            <span class="inline-block font-serif italic font-normal bg-[#CFDF91] text-[#0F4D39] px-2.5 pb-1 -rotate-2 mt-1">moments.</span>
+          </div>
+          <p class="text-xs text-[#E4EDE2] leading-relaxed max-w-[280px] m-0">
+            Di antara pepohonan, tawa, dan cerita kecil hari itu, ada momen yang layak disimpan.
+          </p>
         </div>
       </div>
 
-      <form id="kiosk-gate-form" onsubmit="submitGatePin(event)" class="space-y-4">
-        <input
-          type="password"
-          id="gate-pin-input"
-          autocomplete="off"
-          inputmode="numeric"
-          placeholder="••••"
-          maxlength="12"
-          class="w-full text-center text-2xl tracking-[0.6em] font-mono font-bold py-3 px-4 bg-[#EEEFE5] border-2 border-[#0F4D39] text-[#0F4D39] placeholder-[#50685B]/50"
-          required
-        />
-
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <button type="button" onclick="appendGatePin('1')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">1</button>
-          <button type="button" onclick="appendGatePin('2')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">2</button>
-          <button type="button" onclick="appendGatePin('3')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">3</button>
-          <button type="button" onclick="appendGatePin('4')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">4</button>
-          <button type="button" onclick="appendGatePin('5')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">5</button>
-          <button type="button" onclick="appendGatePin('6')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">6</button>
-          <button type="button" onclick="appendGatePin('7')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">7</button>
-          <button type="button" onclick="appendGatePin('8')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">8</button>
-          <button type="button" onclick="appendGatePin('9')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">9</button>
-          <button type="button" onclick="clearGatePin()" class="min-h-[46px] bg-[#F7ECE8] hover:bg-[#EFDCD5] text-[#A13A29] font-bold text-xs border border-[#A13A29]">Reset</button>
-          <button type="button" onclick="appendGatePin('0')" class="min-h-[46px] bg-[#F7F5ED] hover:bg-[#CFDF91] text-[#0F4D39] font-extrabold text-lg border border-[#0F4D39]">0</button>
-          <button type="button" onclick="backspaceGatePin()" class="min-h-[46px] bg-[#EEEFE5] hover:bg-[#E0E8D0] text-[#0F4D39] font-bold text-sm border border-[#0F4D39]" aria-label="Hapus digit">⌫</button>
+      <!-- Right Clean Interactive PIN Panel -->
+      <div class="p-6 sm:p-8 flex flex-col justify-center bg-[#F7F5ED]">
+        <!-- Mobile-only Logo -->
+        <div class="flex md:hidden justify-center mb-3">
+          <div class="logo-mark" role="img" aria-label="The Lodge Maribaya"></div>
         </div>
 
-        <div id="gate-pin-error" class="hidden bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] text-xs py-2.5 px-3 font-bold">
-          PIN salah. Silakan coba lagi.
+        <div class="text-center mb-5">
+          <span class="inline-block bg-[#CFDF91] text-[#0F4D39] text-[10px] font-extrabold tracking-[1.2px] uppercase px-2.5 py-0.5 mb-2 -rotate-1">
+            Counter Access
+          </span>
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#0F4D39] m-0">
+            Layar Terkunci<span style="color: var(--mint)">.</span>
+          </h1>
+          <p class="text-xs text-[#50685B] mt-1 m-0">Masukkan PIN loket untuk mulai mencari foto tamu.</p>
         </div>
 
-        <button
-          type="submit"
-          id="btn-unlock-gate"
-          class="primary w-full min-h-[46px] py-3 text-sm font-bold flex items-center justify-center gap-2"
-        >
-          <span>Buka Layar Counter</span>
-          <svg class="icon"><use href="#ico-arrow"/></svg>
-        </button>
-      </form>
+        <form id="kiosk-gate-form" onsubmit="submitGatePin(event)" class="space-y-5">
+          <!-- Clean Minimalist PIN Input -->
+          <div class="px-2">
+            <input
+              type="password"
+              id="gate-pin-input"
+              autocomplete="off"
+              inputmode="numeric"
+              placeholder="••••"
+              maxlength="12"
+              aria-label="Kode PIN Counter"
+              class="w-full text-center text-2xl tracking-[0.65em] font-mono font-bold py-2.5 px-3 bg-[#EBE9DD]/70 border-b-2 border-[#0F4D39] text-[#0F4D39] placeholder-[#50685B]/45 focus:outline-none focus:bg-[#EEEFE5]"
+              required
+            />
+          </div>
 
-      <div class="pt-2 border-t border-[#AAB7A4] text-[10px] text-[#50685B] flex items-center justify-between">
-        <span>THE LODGE PHOTOBOOTH</span>
-        <span>LOCAL AI SERVER</span>
+          <!-- Soft Circular Tactile Keypad (iPad / Modern Kiosk Feel) -->
+          <div class="grid grid-cols-3 gap-y-2.5 gap-x-3 max-w-[236px] mx-auto place-items-center">
+            <button type="button" onclick="appendGatePin('1')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">1</button>
+            <button type="button" onclick="appendGatePin('2')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">2</button>
+            <button type="button" onclick="appendGatePin('3')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">3</button>
+            <button type="button" onclick="appendGatePin('4')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">4</button>
+            <button type="button" onclick="appendGatePin('5')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">5</button>
+            <button type="button" onclick="appendGatePin('6')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">6</button>
+            <button type="button" onclick="appendGatePin('7')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">7</button>
+            <button type="button" onclick="appendGatePin('8')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">8</button>
+            <button type="button" onclick="appendGatePin('9')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">9</button>
+            <button type="button" onclick="clearGatePin()" class="w-14 h-14 rounded-full bg-transparent hover:bg-[#F7ECE8] text-[#A13A29] font-bold text-xs transition">Reset</button>
+            <button type="button" onclick="appendGatePin('0')" class="w-14 h-14 rounded-full bg-[#EBE9DD]/85 hover:bg-[#CFDF91] active:scale-95 text-[#0F4D39] font-extrabold text-lg border border-[#AAB7A4]/70 hover:border-[#0F4D39] transition">0</button>
+            <button type="button" onclick="backspaceGatePin()" class="w-14 h-14 rounded-full bg-transparent hover:bg-[#EBE9DD] text-[#0F4D39] font-bold text-base transition" aria-label="Hapus digit">⌫</button>
+          </div>
+
+          <div id="gate-pin-error" class="hidden bg-[#F7ECE8] border border-[#A13A29] text-[#A13A29] text-xs py-2 px-3 font-bold text-center">
+            PIN salah. Silakan coba lagi.
+          </div>
+
+          <button
+            type="submit"
+            id="btn-unlock-gate"
+            class="primary w-full min-h-[46px] px-4 py-3 text-xs font-bold flex items-center justify-between"
+          >
+            <span>Buka Layar Counter</span>
+            <svg class="icon"><use href="#ico-arrow"/></svg>
+          </button>
+        </form>
       </div>
     </div>
   </div>
